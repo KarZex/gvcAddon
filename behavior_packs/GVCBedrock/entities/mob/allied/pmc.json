@@ -98,13 +98,32 @@
         "minecraft:movement": {
           "value": 0.25
         },
-        "minecraft:behavior.tempt": {
+        "minecraft:behavior.follow_mob": {
           "priority": 0,
+          "search_range": 16,
+          "stop_distance": 1,
           "speed_multiplier": 1.2,
-          "within_radius": 16,
-          "items": [
-            "zex:commandradio"
-          ]
+          "use_home_position_restriction": false,
+          "preferred_actor_type": "player",
+          "filters": {
+            "all_of": [
+              {
+                "test": "is_underwater",
+                "subject": "other",
+                "value": false
+              },
+              {
+                "test": "is_baby",
+                "subject": "other",
+                "value": false
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              }
+            ]
+          }
         },
         "minecraft:variant": {
           "value": 3
@@ -155,14 +174,14 @@
           ]
         },
         "minecraft:behavior.ranged_attack": {
-          "priority": 3,
-          "burst_shots": 16,
-          "burst_interval": 0.1,
+          "priority": 1,
+          "burst_shots": 100,
+          "burst_interval": 0.2,
           "charge_charged_trigger": 0.0,
           "charge_shoot_trigger": 0.0,
-          "attack_interval_min": 0.1,
-          "attack_interval_max": 0.1,
-          "attack_radius": 160.0
+          "attack_interval_min": 1,
+          "attack_interval_max": 1,
+          "attack_radius": 125.0
         },
         "minecraft:environment_sensor": {
           "triggers": [
@@ -189,6 +208,69 @@
         },
         "minecraft:shooter": {
           "def": "fire:hauneb"
+        }
+      },
+      "hamina_sub": {
+        "minecraft:type_family": {
+          "family": [
+            "pmc",
+            "player"
+          ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "reselect_targets": true,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  }
+                ]
+              },
+              "max_dist": 160
+            }
+          ]
+        },
+        "minecraft:behavior.ranged_attack": {
+          "priority": 1,
+          "burst_shots": 6,
+          "burst_interval": 0.45,
+          "charge_charged_trigger": 0.0,
+          "charge_shoot_trigger": 0.0,
+          "attack_interval_min": 5,
+          "attack_interval_max": 10,
+          "attack_radius": 125.0
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_riding",
+                    "value": false
+                  }
+                ]
+              },
+              "event": "despawning"
+            }
+          ]
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:shooter": {
+          "def": "fire:hmg"
         }
       },
       "aa12": {
@@ -1226,7 +1308,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:vmg"
@@ -1241,7 +1323,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:37mmd"
@@ -1256,7 +1338,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:47mm"
@@ -1271,7 +1353,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:57mmd"
@@ -1286,7 +1368,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:76mm"
@@ -1301,7 +1383,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:85mm"
@@ -1316,7 +1398,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:88mm"
@@ -1331,7 +1413,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:100mm"
@@ -1346,7 +1428,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:105mmap"
@@ -1361,7 +1443,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:105mmhe"
@@ -1376,7 +1458,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:120mmheat"
@@ -1391,7 +1473,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:120mmapfsds"
@@ -1406,7 +1488,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:125mmheat"
@@ -1421,7 +1503,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:125mmapfsds"
@@ -1436,7 +1518,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:152mm"
@@ -1451,7 +1533,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:20mm"
@@ -1466,7 +1548,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:23mm"
@@ -1481,7 +1563,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:ads_dp28"
@@ -1496,7 +1578,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:ads_m60"
@@ -1511,7 +1593,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:ads_pkm"
@@ -1526,7 +1608,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:37mmrocket"
@@ -1541,7 +1623,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:76mmrocket"
@@ -1556,7 +1638,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:agmissile"
@@ -1571,10 +1653,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:vmgiil"
+          "def": "fire:vmgii"
         }
       },
       "vmgi": {
@@ -1586,7 +1668,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:vmgi"
@@ -1601,7 +1683,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:aamissile"
@@ -1616,7 +1698,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:bomb"
@@ -1631,7 +1713,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:bombii"
@@ -1646,7 +1728,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:hmg"
@@ -1661,10 +1743,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:7.62mmmgsl"
+          "def": "fire:7.62mmmgs"
         }
       },
       "7.62mmmg": {
@@ -1676,7 +1758,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:7.62mmmg"
@@ -1691,10 +1773,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:12.7mmmgl"
+          "def": "fire:12.7mmmg"
         }
       },
       "14.5mmhmg": {
@@ -1706,10 +1788,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:14.5mmhmgl"
+          "def": "fire:14.5mmhmg"
         }
       },
       "20mmmc": {
@@ -1721,7 +1803,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:20mmmc"
@@ -1736,7 +1818,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:20mmmcheri"
@@ -1751,7 +1833,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:23mmmc"
@@ -1766,7 +1848,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:25mmmc"
@@ -1781,7 +1863,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:30mmmc"
@@ -1796,10 +1878,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:23mmmcairl"
+          "def": "fire:23mmmcair"
         }
       },
       "20mmmcaird": {
@@ -1811,10 +1893,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:20mmmcairdl"
+          "def": "fire:20mmmcaird"
         }
       },
       "20mmmcairw": {
@@ -1826,10 +1908,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:20mmmcairwl"
+          "def": "fire:20mmmcairw"
         }
       },
       "30mmmcair": {
@@ -1841,7 +1923,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:30mmmcair"
@@ -1856,7 +1938,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:20mmmcair"
@@ -1871,7 +1953,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:bombiii"
@@ -1886,7 +1968,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:37mmrocketkatyusya"
@@ -1901,7 +1983,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:flare"
@@ -1916,10 +1998,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:76mmrocketdl"
+          "def": "fire:76mmrocketd"
         }
       },
       "mamissile": {
@@ -1931,7 +2013,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:mamissile"
@@ -1946,7 +2028,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:aammissile"
@@ -1961,7 +2043,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:ssmissile"
@@ -1976,7 +2058,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:37mm"
@@ -1991,7 +2073,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:57mm"
@@ -2006,7 +2088,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:76mmhe"
@@ -2021,7 +2103,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:127mm"
@@ -2036,7 +2118,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:130mm"
@@ -2051,7 +2133,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:105mm"
@@ -2066,7 +2148,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:125mm"
@@ -2081,7 +2163,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:152mms"
@@ -2156,6 +2238,122 @@
                 ]
               },
               "event": "gvcv5:order",
+              "target": "self"
+            }
+          },
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvc.item",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "self",
+                    "value": "noteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "redteam"
+                  },
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "red_dye"
+                  }
+                ]
+              },
+              "event": "gvcv5:become_redteam",
+              "target": "self"
+            }
+          },
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvc.item",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "self",
+                    "value": "noteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "blueteam"
+                  },
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "blue_dye"
+                  }
+                ]
+              },
+              "event": "gvcv5:become_blueteam",
+              "target": "self"
+            }
+          },
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvc.item",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "self",
+                    "value": "noteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "greenteam"
+                  },
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "green_dye"
+                  }
+                ]
+              },
+              "event": "gvcv5:become_greenteam",
+              "target": "self"
+            }
+          },
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvc.item",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "self",
+                    "value": "noteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "yellowteam"
+                  },
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "yellow_dye"
+                  }
+                ]
+              },
+              "event": "gvcv5:become_yellowteam",
               "target": "self"
             }
           },
@@ -3647,36 +3845,6 @@
         },
         "trigger": "ak102"
       },
-      "despawning": {
-        "queue_command": {
-          "command": [
-            "kill @s"
-          ]
-        }
-      },
-      "hauneb_main": {
-        "add": {
-          "component_groups": [
-            "hauneb_main"
-          ]
-        },
-        "queue_command": {
-          "command": [
-            "effect @s invisibility 99999 1 true"
-          ]
-        }
-      },
-      "minecraft:spawned_from_air": {
-        "sequence": [
-          {
-            "queue_command": {
-              "command": [
-                "replaceitem entity @s slot.armor.chest 0 gvcv5:parachute"
-              ]
-            }
-          }
-        ]
-      },
       "gvcv5:become_redteam": {
         "add": {
           "component_groups": [
@@ -3702,6 +3870,36 @@
         "add": {
           "component_groups": [
             "yellowteam"
+          ]
+        }
+      },
+      "minecraft:spawned_from_air": {
+        "sequence": [
+          {
+            "queue_command": {
+              "command": [
+                "replaceitem entity @s slot.armor.chest 0 gvcv5:parachute"
+              ]
+            }
+          }
+        ]
+      },
+      "despawning": {
+        "queue_command": {
+          "command": [
+            "kill @s"
+          ]
+        }
+      },
+      "hauneb_main": {
+        "add": {
+          "component_groups": [
+            "hauneb_main"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "effect @s invisibility 99999 1 true"
           ]
         }
       },
@@ -3758,6 +3956,13 @@
         "add": {
           "component_groups": [
             "default"
+          ]
+        }
+      },
+      "hamina_sub": {
+        "add": {
+          "component_groups": [
+            "hamina_sub"
           ]
         }
       },

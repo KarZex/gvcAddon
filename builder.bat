@@ -4,7 +4,6 @@ mkdir output
 cd behavior_packs
 mkdir GVCBedrockWTeam
 xcopy /Y /E .\GVCBedrock .\GVCBedrockWTeam
-xcopy /Y /E .\GVCBedrockTeam .\GVCBedrockWTeam
 xcopy /Y /E .\GVCBedrock\manifest.json .\GVCBedrockWTeam\manifest.json
 cd ..
 cd resource_packs

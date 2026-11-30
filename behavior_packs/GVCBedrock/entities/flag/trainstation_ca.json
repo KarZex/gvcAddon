@@ -70,6 +70,78 @@
       "minecraft:interact": {
         "interactions": [
           {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvcv5.team.dye",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "redteam"
+                  }
+                ]
+              },
+              "event": "become_R",
+              "target": "self"
+            }
+          },
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvcv5.team.dye",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "blueteam"
+                  }
+                ]
+              },
+              "event": "become_B",
+              "target": "self"
+            }
+          },
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvcv5.team.dye",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "greenteam"
+                  }
+                ]
+              },
+              "event": "become_G",
+              "target": "self"
+            }
+          },
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvcv5.team.dye",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "yellowteam"
+                  }
+                ]
+              },
+              "event": "become_Y",
+              "target": "self"
+            }
+          },
+          {
             "hurt_item": 1,
             "play_sounds": "irongolem.repair",
             "interact_text": "action.interact.repair",
@@ -299,17 +371,10 @@
           ]
         }
       },
-      "despawning": {
-        "add": {
-          "component_groups": [
-            "despawning"
-          ]
-        }
-      },
       "gvcv5:raid_mode_infantry_i": {
         "queue_command": {
           "command": [
-            "summon gvcv5:flag_raid_ca ~~5~",
+            "summon gvcv5:flag_raid_ca ~~1~",
             "summon gvcv5:raid_infantry_i ~~~",
             "kill @s"
           ]
@@ -329,6 +394,45 @@
           "command": [
             "summon gvcv5:flag_raid_ca ~~1~",
             "summon gvcv5:raid_infantry_iii ~~~",
+            "kill @s"
+          ]
+        }
+      },
+      "despawning": {
+        "add": {
+          "component_groups": [
+            "despawning"
+          ]
+        }
+      },
+      "become_R": {
+        "queue_command": {
+          "command": [
+            "summon gvcv5:flag_red ~~~",
+            "kill @s"
+          ]
+        }
+      },
+      "become_B": {
+        "queue_command": {
+          "command": [
+            "summon gvcv5:flag_blue ~~~",
+            "kill @s"
+          ]
+        }
+      },
+      "become_G": {
+        "queue_command": {
+          "command": [
+            "summon gvcv5:flag_green ~~~",
+            "kill @s"
+          ]
+        }
+      },
+      "become_Y": {
+        "queue_command": {
+          "command": [
+            "summon gvcv5:flag_yellow ~~~",
             "kill @s"
           ]
         }

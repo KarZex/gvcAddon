@@ -115,6 +115,60 @@
           }
         }
       },
+      "gvcv5:team_no": {
+        "minecraft:type_family": {
+          "family": [
+            "player",
+            "playerp",
+            "mod",
+            "noteam"
+          ]
+        }
+      },
+      "gvcv5:team_red": {
+        "minecraft:type_family": {
+          "family": [
+            "player",
+            "playerp",
+            "mod",
+            "redteam",
+            "red"
+          ]
+        }
+      },
+      "gvcv5:team_blue": {
+        "minecraft:type_family": {
+          "family": [
+            "player",
+            "playerp",
+            "mod",
+            "blueteam",
+            "blue"
+          ]
+        }
+      },
+      "gvcv5:team_green": {
+        "minecraft:type_family": {
+          "family": [
+            "player",
+            "playerp",
+            "mod",
+            "greenteam",
+            "green"
+          ]
+        }
+      },
+      "gvcv5:team_yellow": {
+        "minecraft:type_family": {
+          "family": [
+            "player",
+            "playerp",
+            "mod",
+            "yellowteam",
+            "yellow"
+          ]
+        }
+      },
       "fire:fire": {
         "minecraft:spawn_entity": {
           "entities": [
@@ -124,264 +178,6 @@
               "num_to_spawn": 1,
               "single_use": true,
               "spawn_entity": "fire:fire"
-            }
-          ]
-        }
-      },
-      "fire:frag": {
-        "minecraft:spawn_entity": {
-          "entities": [
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "!=",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:light",
-                  "operator": "==",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:frag"
-            },
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "!=",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:light",
-                  "operator": "!=",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:adsh_frag"
-            },
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "==",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:sights",
-                  "operator": "==",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:adsh_frag"
-            },
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "==",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:sights",
-                  "operator": "!=",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:ads_frag"
-            }
-          ]
-        }
-      },
-      "fire:srag": {
-        "minecraft:spawn_entity": {
-          "entities": [
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "!=",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:light",
-                  "operator": "==",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:srag"
-            },
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "!=",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:light",
-                  "operator": "!=",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:adsh_srag"
-            },
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "==",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:sights",
-                  "operator": "==",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:adsh_srag"
-            },
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "==",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:sights",
-                  "operator": "!=",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:ads_srag"
-            }
-          ]
-        }
-      },
-      "fire:db": {
-        "minecraft:spawn_entity": {
-          "entities": [
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "!=",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:light",
-                  "operator": "==",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 16,
-              "single_use": true,
-              "spawn_entity": "fire:db"
-            },
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "!=",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:light",
-                  "operator": "!=",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 16,
-              "single_use": true,
-              "spawn_entity": "fire:adsh_db"
-            },
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "==",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:sights",
-                  "operator": "==",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 16,
-              "single_use": true,
-              "spawn_entity": "fire:adsh_db"
-            },
-            {
-              "filters": [
-                {
-                  "test": "has_tag",
-                  "operator": "==",
-                  "value": "scope"
-                },
-                {
-                  "test": "int_property",
-                  "domain": "zex:sights",
-                  "operator": "!=",
-                  "value": 0
-                }
-              ],
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 16,
-              "single_use": true,
-              "spawn_entity": "fire:ads_db"
             }
           ]
         }
@@ -3323,7 +3119,14 @@
               "min_wait_time": 0,
               "num_to_spawn": 1,
               "single_use": true,
-              "spawn_entity": "fire:bomb"
+              "spawn_entity": "fire:bombir"
+            },
+            {
+              "max_wait_time": 0,
+              "min_wait_time": 0,
+              "num_to_spawn": 1,
+              "single_use": true,
+              "spawn_entity": "fire:bombil"
             }
           ]
         }
@@ -3507,14 +3310,7 @@
               "min_wait_time": 0,
               "num_to_spawn": 1,
               "single_use": true,
-              "spawn_entity": "fire:23mmmcairr"
-            },
-            {
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:23mmmcairl"
+              "spawn_entity": "fire:23mmmcair"
             }
           ]
         }
@@ -3527,14 +3323,7 @@
               "min_wait_time": 0,
               "num_to_spawn": 1,
               "single_use": true,
-              "spawn_entity": "fire:20mmmcairdr"
-            },
-            {
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:20mmmcairdl"
+              "spawn_entity": "fire:20mmmcaird"
             }
           ]
         }
@@ -3842,65 +3631,16 @@
           "noteam"
         ]
       },
+      "minecraft:scale": {
+        "value": 1.0
+      },
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:loot": {
         "table": "loot_tables/empty.json"
       },
-      "minecraft:scale": {
-        "value": 1.0
-      },
       "minecraft:collision_box": {
         "width": 0.6,
         "height": 1.8
-      },
-      "minecraft:damage_sensor": {
-        "triggers": [
-          {
-            "cause": "entity_explosion",
-            "deals_damage": false,
-            "on_damage": {
-              "filters": {
-                "all_of": [
-                  {
-                    "test": "has_tag",
-                    "subject": "self",
-                    "value": "nobomb"
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "cause": "block_explosion",
-            "deals_damage": false,
-            "on_damage": {
-              "filters": {
-                "all_of": [
-                  {
-                    "test": "has_tag",
-                    "subject": "self",
-                    "value": "nobomb"
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "cause": "all",
-            "deals_damage": false,
-            "on_damage": {
-              "filters": {
-                "all_of": [
-                  {
-                    "test": "is_family",
-                    "subject": "other",
-                    "value": "allied_soldier"
-                  }
-                ]
-              }
-            }
-          }
-        ]
       },
       "minecraft:can_climb": {},
       "minecraft:movement": {
@@ -4055,6 +3795,98 @@
           ]
         }
       },
+      "fire:fire": {
+        "add": {
+          "component_groups": [
+            "fire:fire"
+          ]
+        }
+      },
+      "gvcv5:become_redteam": {
+        "add": {
+          "component_groups": [
+            "gvcv5:team_red"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "tag @s add red",
+            "tag @s remove blue",
+            "tag @s remove green",
+            "tag @s remove yellow"
+          ]
+        }
+      },
+      "gvcv5:become_blueteam": {
+        "add": {
+          "component_groups": [
+            "gvcv5:team_blue"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "tag @s add blue",
+            "tag @s remove red",
+            "tag @s remove green",
+            "tag @s remove yellow"
+          ]
+        }
+      },
+      "gvcv5:become_greenteam": {
+        "add": {
+          "component_groups": [
+            "gvcv5:team_green"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "tag @s add green",
+            "tag @s remove red",
+            "tag @s remove blue",
+            "tag @s remove yellow"
+          ]
+        }
+      },
+      "gvcv5:become_yellowteam": {
+        "add": {
+          "component_groups": [
+            "gvcv5:team_yellow"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "tag @s add yellow",
+            "tag @s remove red",
+            "tag @s remove blue",
+            "tag @s remove green"
+          ]
+        }
+      },
+      "gvcv5:become_noteam": {
+        "add": {
+          "component_groups": [
+            "gvcv5:team_no"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "tag @s remove yellow",
+            "tag @s remove red",
+            "tag @s remove blue",
+            "tag @s remove green"
+          ]
+        }
+      },
+      "gvcv5:remove_down": {
+        "queue_command": {
+          "command": [
+            "tag @s remove down",
+            "inputpermission set @s jump enabled",
+            "inputpermission set @s mount enabled",
+            "scoreboard players set @s antiMining 1"
+          ]
+        }
+      },
       "gvcv5:start_scope": {
         "set_property": {
           "zex:is_scoping": true
@@ -4063,34 +3895,6 @@
       "gvcv5:stop_scope": {
         "set_property": {
           "zex:is_scoping": false
-        }
-      },
-      "fire:fire": {
-        "add": {
-          "component_groups": [
-            "fire:fire"
-          ]
-        }
-      },
-      "fire:frag": {
-        "add": {
-          "component_groups": [
-            "fire:frag"
-          ]
-        }
-      },
-      "fire:srag": {
-        "add": {
-          "component_groups": [
-            "fire:srag"
-          ]
-        }
-      },
-      "fire:db": {
-        "add": {
-          "component_groups": [
-            "fire:db"
-          ]
         }
       },
       "fire:aa12": {
