@@ -9,11 +9,13 @@
       "scripts": {
         "animate": [
           "walk",
+          "targeting",
           "para"
         ]
       },
       "animations": {
         "walk": "controller.animation.riderb1",
+        "targeting": "controller.animation.targeting",
         "para": "controller.animation.para"
       },
       "properties": {
@@ -83,6 +85,676 @@
       "navy": {
         "minecraft:variant": {
           "value": 1
+        }
+      },
+      "redteam": {
+        "minecraft:variant": {
+          "value": 2
+        },
+        "minecraft:type_family": {
+          "family": [
+            "allied_soldier",
+            "playerp",
+            "mob",
+            "redteam"
+          ]
+        },
+        "minecraft:behavior.send_event": {
+          "priority": 3,
+          "event_choices": [
+            {
+              "min_activation_range": 0.0,
+              "max_activation_range": 0.1,
+              "cooldown_time": 0,
+              "cast_duration": 0,
+              "particle_color": "#FFFF00",
+              "weight": 3,
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "allied_soldier"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "noteam"
+                  }
+                ]
+              },
+              "start_sound_event": "cast.spell",
+              "sequence": [
+                {
+                  "base_delay": 0,
+                  "event": "gvcv5:become_redteam",
+                  "sound_event": "prepare.wololo"
+                }
+              ]
+            }
+          ]
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false,
+              "on_damage": {
+                "filters": {
+                  "any_of": [
+                    {
+                      "all_of": [
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "allied_soldier"
+                        },
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "redteam"
+                        }
+                      ]
+                    },
+                    {
+                      "all_of": [
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "player"
+                        },
+                        {
+                          "test": "has_tag",
+                          "operator": "==",
+                          "subject": "other",
+                          "value": "redSub"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "reselect_targets": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "redteam"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "redSub"
+                  }
+                ]
+              },
+              "max_dist": 42
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "allied_soldier"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "redteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "noteam"
+                  }
+                ]
+              },
+              "max_dist": 42
+            },
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  }
+                ]
+              },
+              "max_dist": 42
+            }
+          ]
+        }
+      },
+      "blueteam": {
+        "minecraft:variant": {
+          "value": 3
+        },
+        "minecraft:type_family": {
+          "family": [
+            "allied_soldier",
+            "playerp",
+            "mob",
+            "blueteam"
+          ]
+        },
+        "minecraft:behavior.send_event": {
+          "priority": 3,
+          "event_choices": [
+            {
+              "min_activation_range": 0.0,
+              "max_activation_range": 0.1,
+              "cooldown_time": 0,
+              "cast_duration": 0,
+              "particle_color": "#FFFF00",
+              "weight": 3,
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "allied_soldier"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "noteam"
+                  }
+                ]
+              },
+              "start_sound_event": "cast.spell",
+              "sequence": [
+                {
+                  "base_delay": 0,
+                  "event": "gvcv5:become_blueteam",
+                  "sound_event": "prepare.wololo"
+                }
+              ]
+            }
+          ]
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false,
+              "on_damage": {
+                "filters": {
+                  "any_of": [
+                    {
+                      "all_of": [
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "allied_soldier"
+                        },
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "blueteam"
+                        }
+                      ]
+                    },
+                    {
+                      "all_of": [
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "player"
+                        },
+                        {
+                          "test": "has_tag",
+                          "operator": "==",
+                          "subject": "other",
+                          "value": "blueSub"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "reselect_targets": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "blueteam"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "blueSub"
+                  }
+                ]
+              },
+              "max_dist": 42
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "allied_soldier"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "blueteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "noteam"
+                  }
+                ]
+              },
+              "max_dist": 42
+            },
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  }
+                ]
+              },
+              "max_dist": 42
+            }
+          ]
+        }
+      },
+      "greenteam": {
+        "minecraft:variant": {
+          "value": 4
+        },
+        "minecraft:type_family": {
+          "family": [
+            "allied_soldier",
+            "playerp",
+            "mob",
+            "greenteam"
+          ]
+        },
+        "minecraft:behavior.send_event": {
+          "priority": 3,
+          "event_choices": [
+            {
+              "min_activation_range": 0.0,
+              "max_activation_range": 0.1,
+              "cooldown_time": 0,
+              "cast_duration": 0,
+              "particle_color": "#00FF00",
+              "weight": 3,
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "allied_soldier"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "noteam"
+                  }
+                ]
+              },
+              "start_sound_event": "cast.spell",
+              "sequence": [
+                {
+                  "base_delay": 0,
+                  "event": "gvcv5:become_greenteam",
+                  "sound_event": "prepare.wololo"
+                }
+              ]
+            }
+          ]
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false,
+              "on_damage": {
+                "filters": {
+                  "any_of": [
+                    {
+                      "all_of": [
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "allied_soldier"
+                        },
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "greenteam"
+                        }
+                      ]
+                    },
+                    {
+                      "all_of": [
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "player"
+                        },
+                        {
+                          "test": "has_tag",
+                          "operator": "==",
+                          "subject": "other",
+                          "value": "greenSub"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "reselect_targets": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "greenteam"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "greenSub"
+                  }
+                ]
+              },
+              "max_dist": 42
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "allied_soldier"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "greenteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "noteam"
+                  }
+                ]
+              },
+              "max_dist": 42
+            },
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  }
+                ]
+              },
+              "max_dist": 42
+            }
+          ]
+        }
+      },
+      "yellowteam": {
+        "minecraft:variant": {
+          "value": 5
+        },
+        "minecraft:behavior.send_event": {
+          "priority": 3,
+          "event_choices": [
+            {
+              "min_activation_range": 0.0,
+              "max_activation_range": 0.1,
+              "cooldown_time": 0,
+              "cast_duration": 0,
+              "particle_color": "#FFFF00",
+              "weight": 3,
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "allied_soldier"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "noteam"
+                  }
+                ]
+              },
+              "start_sound_event": "cast.spell",
+              "sequence": [
+                {
+                  "base_delay": 0,
+                  "event": "gvcv5:become_yellowteam",
+                  "sound_event": "prepare.wololo"
+                }
+              ]
+            }
+          ]
+        },
+        "minecraft:type_family": {
+          "family": [
+            "allied_soldier",
+            "playerp",
+            "mob",
+            "yellowteam"
+          ]
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false,
+              "on_damage": {
+                "filters": {
+                  "any_of": [
+                    {
+                      "all_of": [
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "allied_soldier"
+                        },
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "yellowteam"
+                        }
+                      ]
+                    },
+                    {
+                      "all_of": [
+                        {
+                          "test": "is_family",
+                          "subject": "other",
+                          "value": "player"
+                        },
+                        {
+                          "test": "has_tag",
+                          "operator": "==",
+                          "subject": "other",
+                          "value": "yellowSub"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "reselect_targets": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "yellowteam"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "yellowSub"
+                  }
+                ]
+              },
+              "max_dist": 42
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "allied_soldier"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "yellowteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "noteam"
+                  }
+                ]
+              },
+              "max_dist": 42
+            },
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  }
+                ]
+              },
+              "max_dist": 42
+            }
+          ]
+        }
+      },
+      "hamina_main": {
+        "minecraft:behavior.ranged_attack": {
+          "priority": 3,
+          "burst_shots": 16,
+          "burst_interval": 0.1,
+          "charge_charged_trigger": 0.0,
+          "charge_shoot_trigger": 0.0,
+          "attack_interval_min": 0.1,
+          "attack_interval_max": 0.1,
+          "attack_radius": 160.0
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_riding",
+                    "value": false
+                  }
+                ]
+              },
+              "event": "despawning"
+            }
+          ]
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:shooter": {
+          "def": "fire:hauneb"
         }
       },
       "aa12": {
@@ -1120,7 +1792,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:vmg"
@@ -1135,7 +1807,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:37mmd"
@@ -1150,7 +1822,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:47mm"
@@ -1165,7 +1837,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:57mmd"
@@ -1180,7 +1852,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:76mm"
@@ -1195,7 +1867,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:85mm"
@@ -1210,7 +1882,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:88mm"
@@ -1225,7 +1897,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:100mm"
@@ -1240,7 +1912,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:105mmap"
@@ -1255,7 +1927,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:105mmhe"
@@ -1270,7 +1942,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:120mmheat"
@@ -1285,7 +1957,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:120mmapfsds"
@@ -1300,7 +1972,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:125mmheat"
@@ -1315,7 +1987,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:125mmapfsds"
@@ -1330,7 +2002,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:152mm"
@@ -1345,7 +2017,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:20mm"
@@ -1360,7 +2032,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:23mm"
@@ -1375,7 +2047,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:ads_dp28"
@@ -1390,7 +2062,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:ads_m60"
@@ -1405,7 +2077,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:ads_pkm"
@@ -1420,7 +2092,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:37mmrocket"
@@ -1435,7 +2107,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:76mmrocket"
@@ -1450,7 +2122,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:agmissile"
@@ -1465,10 +2137,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:vmgiil"
+          "def": "fire:vmgii"
         }
       },
       "vmgi": {
@@ -1480,7 +2152,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:vmgi"
@@ -1495,7 +2167,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:aamissile"
@@ -1510,7 +2182,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:bomb"
@@ -1525,7 +2197,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:bombii"
@@ -1540,7 +2212,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:hmg"
@@ -1555,10 +2227,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:7.62mmmgsl"
+          "def": "fire:7.62mmmgs"
         }
       },
       "7.62mmmg": {
@@ -1570,7 +2242,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:7.62mmmg"
@@ -1585,10 +2257,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:12.7mmmgl"
+          "def": "fire:12.7mmmg"
         }
       },
       "14.5mmhmg": {
@@ -1600,10 +2272,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:14.5mmhmgl"
+          "def": "fire:14.5mmhmg"
         }
       },
       "20mmmc": {
@@ -1615,7 +2287,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:20mmmc"
@@ -1630,7 +2302,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:20mmmcheri"
@@ -1645,7 +2317,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:23mmmc"
@@ -1660,7 +2332,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:25mmmc"
@@ -1675,7 +2347,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:30mmmc"
@@ -1690,10 +2362,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:23mmmcairl"
+          "def": "fire:23mmmcair"
         }
       },
       "20mmmcaird": {
@@ -1705,10 +2377,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:20mmmcairdl"
+          "def": "fire:20mmmcaird"
         }
       },
       "20mmmcairw": {
@@ -1720,10 +2392,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:20mmmcairwl"
+          "def": "fire:20mmmcairw"
         }
       },
       "30mmmcair": {
@@ -1735,7 +2407,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:30mmmcair"
@@ -1750,7 +2422,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:20mmmcair"
@@ -1765,7 +2437,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:bombiii"
@@ -1780,7 +2452,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:37mmrocketkatyusya"
@@ -1795,7 +2467,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:flare"
@@ -1810,10 +2482,10 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:76mmrocketdl"
+          "def": "fire:76mmrocketd"
         }
       },
       "mamissile": {
@@ -1825,7 +2497,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:mamissile"
@@ -1840,7 +2512,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:aammissile"
@@ -1855,7 +2527,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:ssmissile"
@@ -1870,7 +2542,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:37mm"
@@ -1885,7 +2557,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:57mm"
@@ -1900,7 +2572,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:76mmhe"
@@ -1915,7 +2587,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:127mm"
@@ -1930,7 +2602,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:130mm"
@@ -1945,7 +2617,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:105mm"
@@ -1960,7 +2632,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:125mm"
@@ -1975,7 +2647,7 @@
           "charge_shoot_trigger": 0.0,
           "attack_interval_min": 5,
           "attack_interval_max": 10,
-          "attack_radius": 125.0
+          "attack_radius": 120.0
         },
         "minecraft:shooter": {
           "def": "fire:152mms"
@@ -1987,6 +2659,10 @@
       "minecraft:follow_range": {
         "value": 48,
         "max": 48
+      },
+      "minecraft:floats_in_liquid": {},
+      "minecraft:behavior.float": {
+        "priority": 0
       },
       "minecraft:collision_box": {
         "width": 0.5,
@@ -2007,6 +2683,102 @@
         "total_supply": 15,
         "suffocate_time": 0,
         "breathes_water": true
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvcv5.team.dye",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "self",
+                    "value": "noteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "redteam"
+                  }
+                ]
+              },
+              "event": "gvcv5:become_redteam",
+              "target": "self"
+            }
+          },
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvcv5.team.dye",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "self",
+                    "value": "noteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "blueteam"
+                  }
+                ]
+              },
+              "event": "gvcv5:become_blueteam",
+              "target": "self"
+            }
+          },
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvcv5.team.dye",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "self",
+                    "value": "noteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "greenteam"
+                  }
+                ]
+              },
+              "event": "gvcv5:become_greenteam",
+              "target": "self"
+            }
+          },
+          {
+            "use_item": false,
+            "play_sounds": "enderchest.open",
+            "interact_text": "action.gvcv5.team.dye",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "self",
+                    "value": "noteam"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "yellowteam"
+                  }
+                ]
+              },
+              "event": "gvcv5:become_yellowteam",
+              "target": "self"
+            }
+          }
+        ]
       },
       "minecraft:damage_sensor": {
         "triggers": [
@@ -2109,86 +2881,30 @@
       "minecraft:conditional_bandwidth_optimization": {}
     },
     "events": {
-      "gvcv5:set_have_gun": {
-        "randomize": [
-          {
-            "weight": 20,
-            "trigger": "m16a1"
-          },
-          {
-            "weight": 10,
-            "trigger": "m4"
-          },
-          {
-            "weight": 10,
-            "trigger": "m72"
-          },
-          {
-            "weight": 10,
-            "trigger": "m110"
-          },
-          {
-            "weight": 10,
-            "trigger": "mp5"
-          },
-          {
-            "weight": 10,
-            "trigger": "m60"
-          },
-          {
-            "weight": 1,
-            "trigger": "vehicle:m113"
-          },
-          {
-            "weight": 1,
-            "trigger": "vehicle:m41"
-          },
-          {
-            "weight": 1,
-            "trigger": "vehicle:m60a1"
-          },
-          {
-            "weight": 1,
-            "trigger": "vehicle:ah1s"
-          },
-          {
-            "weight": 1,
-            "trigger": "vehicle:ah6"
-          }
-        ]
-      },
       "gvcv5:set_have_gun_nt": {
-        "randomize": [
-          {
-            "weight": 2,
-            "trigger": "m16a1"
-          },
-          {
-            "weight": 1,
-            "trigger": "m4"
-          },
-          {
-            "weight": 1,
-            "trigger": "m72"
-          },
-          {
-            "weight": 1,
-            "trigger": "m14"
-          },
-          {
-            "weight": 1,
-            "trigger": "mp5"
-          },
-          {
-            "weight": 1,
-            "trigger": "m60"
-          }
-        ]
+        "queue_command": {
+          "command": [
+            "ride @s stop_riding",
+            "scriptevent gvcv5:enemy_spawn ca false"
+          ]
+        }
+      },
+      "gvcv5:set_have_gun": {
+        "queue_command": {
+          "command": [
+            "scriptevent gvcv5:enemy_spawn ca true"
+          ]
+        }
       },
       "gvcv5:become_redteam": {
         "add": {
           "component_groups": [
             "redteam"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "scriptevent gvcv5:enemy_spawn ca_red true"
           ]
         }
       },
@@ -2197,6 +2913,11 @@
           "component_groups": [
             "blueteam"
           ]
+        },
+        "queue_command": {
+          "command": [
+            "scriptevent gvcv5:enemy_spawn ca_blue true"
+          ]
         }
       },
       "gvcv5:become_greenteam": {
@@ -2204,12 +2925,22 @@
           "component_groups": [
             "greenteam"
           ]
+        },
+        "queue_command": {
+          "command": [
+            "scriptevent gvcv5:enemy_spawn ca_green true"
+          ]
         }
       },
       "gvcv5:become_yellowteam": {
         "add": {
           "component_groups": [
             "yellowteam"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "scriptevent gvcv5:enemy_spawn ca_yellow true"
           ]
         }
       },
@@ -2339,20 +3070,6 @@
             }
           },
           {
-            "remove": {
-              "component_groups": [
-                "can_despawn"
-              ]
-            }
-          },
-          {
-            "queue_command": {
-              "command": [
-                "tag @s add cantriding"
-              ]
-            }
-          },
-          {
             "filters": {
               "any_of": [
                 {
@@ -2364,6 +3081,13 @@
             "add": {
               "component_groups": [
                 "navy"
+              ]
+            }
+          },
+          {
+            "remove": {
+              "component_groups": [
+                "can_despawn"
               ]
             }
           },

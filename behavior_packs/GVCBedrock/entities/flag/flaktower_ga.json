@@ -50,7 +50,92 @@
                   {
                     "test": "is_family",
                     "subject": "other",
+                    "value": "redteam"
+                  }
+                ],
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  }
+                ]
+              },
+              "event": "become_R"
+            }
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "blueteam"
+                  }
+                ],
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  }
+                ]
+              },
+              "event": "become_B"
+            }
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "greenteam"
+                  }
+                ],
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  }
+                ]
+              },
+              "event": "become_G"
+            }
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "yellowteam"
+                  }
+                ],
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  }
+                ]
+              },
+              "event": "become_Y"
+            }
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
                     "value": "playerp"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "allied_soldier"
                   }
                 ],
                 "all_of": [
@@ -229,6 +314,38 @@
       }
     },
     "events": {
+      "become_R": {
+        "queue_command": {
+          "command": [
+            "summon gvcv5:flag_red ~~5~",
+            "summon gvcv5:mer08b ~~~"
+          ]
+        }
+      },
+      "become_B": {
+        "queue_command": {
+          "command": [
+            "summon gvcv5:flag_blue ~~5~",
+            "summon gvcv5:mer08b ~~~"
+          ]
+        }
+      },
+      "become_G": {
+        "queue_command": {
+          "command": [
+            "summon gvcv5:flag_green ~~5~",
+            "summon gvcv5:mer08b ~~~"
+          ]
+        }
+      },
+      "become_Y": {
+        "queue_command": {
+          "command": [
+            "summon gvcv5:flag_yellow ~~5~",
+            "summon gvcv5:mer08b ~~~"
+          ]
+        }
+      },
       "become_CA": {
         "queue_command": {
           "command": [

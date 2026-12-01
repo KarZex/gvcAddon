@@ -531,6 +531,14 @@ system.afterEvents.scriptEventReceive.subscribe( e => {
 		const player = e.sourceEntity;
 		player.nameTag = e.message;
 	}
+	else if( e.id == "gvcv5:setTeamLeader" ){
+		const name = e.message.split(` `)[1];
+		const team = e.message.split(` `)[0];
+		world.setDynamicProperty(`${team}chat`,``);
+		world.setDynamicProperty(`${team}list`,`${name}`);
+		world.setDynamicProperty(`${team}Leader`,`${name}`);
+		//user.addTag(`${team}Leader`);
+	}
 	else if( e.id === `zex:flagItem` ){
 		const user = e.sourceEntity;
 		const dimension = user.dimension;
@@ -538,16 +546,16 @@ system.afterEvents.scriptEventReceive.subscribe( e => {
 		const flag = e.message;
 		const Ctime = world.getAbsoluteTime();
 		if( world.getDynamicProperty(`${flag}`) == undefined ){
-			world.setDynamicProperty(`${flag}`,Ctime-6000);
+			world.setDynamicProperty(`${flag}`,Ctime-24000);
 		}
 		const oldTime = world.getDynamicProperty(`${flag}`);
 		const get = Ctime - oldTime;
-		if( get >= 6000 ){
+		if( get >= 24000 ){
 			dimension.runCommand(`loot spawn ${location.x} ${location.y} ${location.z} loot "boss/${flag}"`)
-			world.setDynamicProperty(`${flag}`,oldTime+6000);
+			world.setDynamicProperty(`${flag}`,oldTime+24000);
 		}
 		else{
-			user.sendMessage(`wait ${Math.floor((6000 - get)/20)}s`);
+			user.sendMessage(`wait ${Math.floor((24000 - get)/20)}s`);
 		}
 
 	}
