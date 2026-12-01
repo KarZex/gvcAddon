@@ -337,7 +337,7 @@ world.afterEvents.playerInteractWithEntity.subscribe( e => {
 						world.setDynamicProperty(`${userFamily}_slot${result.selection}_dimension`,entity.dimension.id);
 						world.setDynamicProperty(`${userFamily}_slot${result.selection}_name`,locateName);
 						player.runCommand(`clear @s zex:bossflag 0 1`);
-						world.sendMessage(`${world.getDynamicProperty(`gvcv5:BossFlagWScore`)}`)
+						world.sendMessage(`${world.getDynamicProperty(`gvcv5:BossFlagWScore`)}`);
 						if( world.getDynamicProperty(`gvcv5:BossFlagWScore`) ){
 							print(`x`)
 							world.scoreboard.getObjective(`ALLFlags`).setScore(`${world.getDynamicProperty(`${userFamily}_slot${result.selection}_name`)}`,0);
