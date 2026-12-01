@@ -187,18 +187,19 @@ const caGreenGuns = [
 ]
 
 //Yellow team soldier
-//Europe
+//Germany
 const caYellowGuns = [
 	[
 		`g36`,
 		`g3a3`,
+		`hk416`,
 		`mg36`,
-		`m72`,
-		`mp5`
+		`mp7`,
+		`glock17`
 	]//,
 	// [
-	// 	`vehicle:m1_abrams`,
-	// 	`vehicle:lav25`,
+	// 	`vehicle:leopard`,
+	// 	`vehicle:puma`,
 	// 	//`vehicle:ah1s`
 	// ]
 ]
