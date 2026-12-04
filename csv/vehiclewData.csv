@@ -42,7 +42,7 @@ hmg,hmg,8,4,0,2,0,F,hmgbullet,override,,1,zex:762m,0
 20mmMCx4,20mmmcairw,12,64,0,1,0,F,airbullet,override,QwFs,4,zex:20mmc,1
 30mmMC,30mmmcair,15,64,0,1,0,F,airbullet,entityExplosion,Fs,1,zex:20mmc,3
 20mmMC,20mmmcair,12,64,0,1,0,F,airbullet,override,Fs,4,zex:20mmc,1
-bombii,bombiii,100,2,0,100,4,F,missilebullet,entityExplosion,HMM,1,zex:sbombm,0
+bombii,bombiii,100,0,0,100,7,F,missilebullet,entityExplosion,HMM,1,zex:sbombm,0
 37mmRocket,37mmrocketkatyusya,30,4,0,20,3,F,rpgbullet,entityExplosion,H,2,zex:s37m,2
 Flare,flare,0,0,0,20,3,F,rpgbullet,entityExplosion,H,2,zex:s37m,2
 76mmrocketx2,76mmrocketd,60,4,0,20,3,F,rpgbullet,entityExplosion,D,4,zex:s76m,3
@@ -57,3 +57,4 @@ SSMissile,ssmissile,100,4,0,100,3,F,missilebullet,entityExplosion,H,4,zex:20mmc,
 105mm Cannon,105mm,20,4,0,100,1,F,tankbullet,entityExplosion,,6,zex:s105m,3
 125mm Cannon,125mm,80,4,0,100,1,F,tankbullet,entityExplosion,,6,zex:s105m,3
 152mmCannon,152mms,50,4,0,160,4,T,tankbullet,entityExplosion,,6,zex:s152m,3
+37mmCannonx2,37mmd,30,4,0,20,1,T,cannonbullet,entityExplosion,D,2,zex:s37dm,3

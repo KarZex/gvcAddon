@@ -50,6 +50,13 @@ function createDesc(translate,lines){
 }
 
 system.afterEvents.scriptEventReceive.subscribe( e => {
+	if( e.id == `gvcv5:guide_test` ){
+		const  user = e.sourceEntity;
+		const form = new ActionFormData();
+		form.title(`.image`);
+		form.button(`script.gvcv5.guide_test.name`,`textures/ui/phone/ar`);
+		form.show(user);
+	}
 	if( e.id == "gvcv5:phone_guide" && !e.sourceEntity.hasTag(`down`) ){
 		const user = e.sourceEntity;
 		const team = e.message;
@@ -402,6 +409,9 @@ system.afterEvents.scriptEventReceive.subscribe( e => {
 			itemRawText.push({ translate: `script.gvcv5:v_spec.v_subtype.name` });
 			itemRawText.push({ translate: `script.gvcv5:vehicle_subtype.${vData[`v_subtype`]}.name` });
 			itemRawText.push({ text: `\n` });
+			itemRawText.push({ translate: `script.gvcv5:rarelity.name` });
+			itemRawText.push({ translate: `script.gvcv5:rarelity_${vData[`v_rare`]}.name` });
+			itemRawText.push({ text: `\n` });
 			itemRawText.push({ translate: `script.gvcv5:v_spec.v_health.name` });
 			itemRawText.push({ text: `${vData[`health`]}` });
 			itemRawText.push({ text: `\n` });
@@ -491,6 +501,9 @@ system.afterEvents.scriptEventReceive.subscribe( e => {
 			let itemRawText = [];
 			itemRawText.push({ translate: `script.gvcv5:gun_spec.desc.name` });
 			itemRawText.push({ translate: `script.gvcv5:gun_spec.${gun}_desc.name` });
+			itemRawText.push({ text: `\n` });
+			itemRawText.push({ translate: `script.gvcv5:rarelity.name` });
+			itemRawText.push({ translate: `script.gvcv5:rarelity_${gunData[`rarelity`]}.name` });
 			itemRawText.push({ text: `\n` });
 			itemRawText.push( { translate:`script.gvcv5:gun_spec.power.name` } );
 			itemRawText.push({ text: `\n\n` });

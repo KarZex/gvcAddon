@@ -123,7 +123,7 @@ execute if entity @e[r=7,type=vehicle:m1a2] run scoreboard players add @s[scores
 execute if entity @e[r=7,type=vehicle:m1a2] run scoreboard players set @s weaponi_max 5
 execute if entity @e[r=7,type=vehicle:m1a2] run scoreboard players set @s weaponi_cool 61
 
-execute if entity @e[r=7,type=vehicle:leopard2a6] run event entity @s[scores={weaponi=..5}] fire:120mmapfsds
+execute if entity @e[r=7,type=vehicle:leopard2a6] run event entity @s[scores={weaponi=..5}] fire:120mmheat
 
 execute if entity @e[r=7,type=vehicle:leopard2a6] run scoreboard players add @s[scores={weaponi=..5}] weaponi 1
 
@@ -177,14 +177,14 @@ execute if entity @e[r=7,type=vehicle:t72] run event entity @s[scores={weaponi=.
 execute if entity @e[r=7,type=vehicle:t72] run scoreboard players add @s[scores={weaponi=..5}] weaponi 1
 
 execute if entity @e[r=7,type=vehicle:t72] run scoreboard players set @s weaponi_max 5
-execute if entity @e[r=7,type=vehicle:t72] run scoreboard players set @s weaponi_cool 91
+execute if entity @e[r=7,type=vehicle:t72] run scoreboard players set @s weaponi_cool 61
 
 execute if entity @e[r=7,type=vehicle:t90] run event entity @s[scores={weaponi=..5}] fire:120mmapfsds
 
 execute if entity @e[r=7,type=vehicle:t90] run scoreboard players add @s[scores={weaponi=..5}] weaponi 1
 
 execute if entity @e[r=7,type=vehicle:t90] run scoreboard players set @s weaponi_max 5
-execute if entity @e[r=7,type=vehicle:t90] run scoreboard players set @s weaponi_cool 91
+execute if entity @e[r=7,type=vehicle:t90] run scoreboard players set @s weaponi_cool 61
 
 execute if entity @e[r=7,type=vehicle:m551] run event entity @s[scores={weaponi=..5}] fire:152mms
 

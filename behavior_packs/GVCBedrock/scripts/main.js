@@ -1591,7 +1591,7 @@ system.afterEvents.scriptEventReceive.subscribe( async  e => {
 		}
 		form.body({ rawtext: itemRawText});
 		for(let i = 0; i < buys.length; i++){
-			let buyData = [{ text:`§l`},{ translate: `item.${buys[i]["give"]}`},{ text:`x${buys[i]["count"]}§r\n`}];
+			let buyData = [{ translate: `item.${buys[i]["give"]}`},{ text:`x${buys[i]["count"]}§r\n`}];
 			for( let j = 0; j < sells.length; j++ ){
 				if( buys[i]["cost"][j] > 0 ){
 					buyData.push({ translate: `script.gvcv5.${sells[j]}.name` });

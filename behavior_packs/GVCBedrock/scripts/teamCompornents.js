@@ -122,3 +122,68 @@ system.beforeEvents.startup.subscribe( e => {
 world.afterEvents.worldLoad.subscribe( async e => {
     await setUp();
 } )
+
+
+function applyTeamTag(entity, teamColor) {
+  if (!entity.isValid()) return;
+
+  for (const tag of ALL_TEAM_TAGS) {
+    entity.removeTag(tag);
+  }
+  entity.addTag(`${teamColor}team`);
+}
+
+const TEAM_COLORS = ["red", "blue", "green", "yellow"];
+const ALL_TEAM_TAGS = TEAM_COLORS.map((color) => `${color}team`);
+
+system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
+  // チャット補完用の Enum（red, blue, green, yellow）を登録
+  customCommandRegistry.registerEnum("team:color", TEAM_COLORS);
+  // 1. セレクター指定でチームを設定
+  // 例: /team:set red @e[type=zombie]
+  // 例: /team:set blue @p
+  customCommandRegistry.registerCommand(
+    {
+      name: "gvcv5:team",
+      description: "指定したエンティティに red/blue/green/yellow のいずれかのチームタグを設定します。",
+      permissionLevel: CommandPermissionLevel.GameDirectors,
+      mandatoryParameters: [
+        {
+          name: "team:color",
+          type: CustomCommandParamType.Enum,
+        },
+        {
+          name: "targets",
+          type: CustomCommandParamType.EntitySelector,
+        },
+      ],
+    },
+    (_origin, teamColor, targets) => {
+      if (!TEAM_COLORS.includes(teamColor)) {
+        return {
+          status: CustomCommandStatus.Failure,
+          message: "チームは red, blue, green, yellow のいずれかを指定してください。",
+        };
+      }
+
+      if (!Array.isArray(targets) || targets.length === 0) {
+        return {
+          status: CustomCommandStatus.Failure,
+          message: "対象のエンティティが見つかりませんでした。",
+        };
+      }
+
+      system.run(() => {
+        for (const entity of targets) {
+          entity.triggerEvent(`gvcv5:become_${teamColor}team`);
+          entity.removeTag(`wantToBe${teamColor}`);
+          world.sendMessage([{"text": `${entity.nameTag}`},{ "translate": `script.gvcv5.youAreIn${teamColor}team.name`}]);
+        }
+      });
+
+      return {
+        status: CustomCommandStatus.Success
+      };
+    }
+  );
+});

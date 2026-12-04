@@ -37,7 +37,7 @@ execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:m1_abrams] run event enti
 
 execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:m1a2] run event entity @s 120mmapfsds
 
-execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:leopard2a6] run event entity @s 120mmapfsds
+execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:leopard2a6] run event entity @s 120mmheat
 
 execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:m41] run event entity @s 85mm
 

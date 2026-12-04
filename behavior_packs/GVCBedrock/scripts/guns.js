@@ -999,11 +999,11 @@ export const gunData = {
     "ammoType": "zex:762m"
   },
   "37mmd": {
-    "damage": 20,
-    "sound": "tank",
+    "damage": 30,
+    "sound": "cannon",
     "damageIgnoreDef": 3.0,
     "damageType": "entityExplosion",
-    "ammoType": "zex:s37m"
+    "ammoType": "zex:s37dm"
   },
   "47mm": {
     "damage": 20,
@@ -1528,5 +1528,17 @@ export const gunData = {
     "damageIgnoreDef": 3.0,
     "damageType": "entityExplosion",
     "ammoType": "zex:s152m"
+  },
+  "37mmdr": {
+    "damage": 30,
+    "sound": "cannon",
+    "damageIgnoreDef": 3.0,
+    "damageType": "entityExplosion"
+  },
+  "37mmdl": {
+    "damage": 30,
+    "sound": "cannon",
+    "damageIgnoreDef": 3.0,
+    "damageType": "entityExplosion"
   }
 };

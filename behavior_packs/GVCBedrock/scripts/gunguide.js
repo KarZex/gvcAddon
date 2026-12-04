@@ -251,6 +251,7 @@ export const gunGuide = {
     ]
   },
   "aa12": {
+    "rarelity": "legendary",
     "damage": 2,
     "damageIgnoreDef": 0,
     "interval": 3,
@@ -267,6 +268,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "ak12": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -283,6 +285,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "ak47": {
+    "rarelity": "uncommon",
     "damage": 7,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -299,6 +302,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "ak102": {
+    "rarelity": "rare",
     "damage": 7,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -315,6 +319,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "an94": {
+    "rarelity": "rare",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -331,6 +336,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "awm": {
+    "rarelity": "rare",
     "damage": 25,
     "damageIgnoreDef": 0,
     "interval": 30,
@@ -347,6 +353,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "compoundbow": {
+    "rarelity": "mythic",
     "damage": 20,
     "damageIgnoreDef": 3,
     "interval": 15,
@@ -363,6 +370,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "dp28": {
+    "rarelity": "rare",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -379,6 +387,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "famas": {
+    "rarelity": "legendary",
     "damage": 30,
     "damageIgnoreDef": 3,
     "interval": 19,
@@ -395,6 +404,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "fgm148": {
+    "rarelity": "legendary",
     "damage": 50,
     "damageIgnoreDef": 3,
     "interval": 2,
@@ -411,6 +421,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "fim92": {
+    "rarelity": "legendary",
     "damage": 30,
     "damageIgnoreDef": 3,
     "interval": 2,
@@ -427,6 +438,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "g36": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -443,6 +455,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "g3a3": {
+    "rarelity": "uncommon",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 3,
@@ -459,6 +472,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "glock17": {
+    "rarelity": "epic",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -475,6 +489,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "glock18": {
+    "rarelity": "epic",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -491,6 +506,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "hk416": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -507,6 +523,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "lazer": {
+    "rarelity": "mythic",
     "damage": 100,
     "damageIgnoreDef": 3,
     "interval": 30,
@@ -523,6 +540,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "lewis": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -539,6 +557,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m4": {
+    "rarelity": "rare",
     "damage": 7,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -555,6 +574,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m4a1": {
+    "rarelity": "rare",
     "damage": 7,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -571,6 +591,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m9": {
+    "rarelity": "common",
     "damage": 5,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -587,6 +608,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m10": {
+    "rarelity": "rare",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -603,6 +625,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m14": {
+    "rarelity": "uncommon",
     "damage": 12,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -619,6 +642,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m16a1": {
+    "rarelity": "common",
     "damage": 5,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -635,6 +659,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m16a4": {
+    "rarelity": "legendary",
     "damage": 9,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -651,6 +676,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m60": {
+    "rarelity": "common",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -667,6 +693,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m72": {
+    "rarelity": "uncommon",
     "damage": 40,
     "damageIgnoreDef": 3,
     "interval": 30,
@@ -683,6 +710,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "m79": {
+    "rarelity": "uncommon",
     "damage": 30,
     "damageIgnoreDef": 3,
     "interval": 30,
@@ -699,6 +727,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "m82": {
+    "rarelity": "mythic",
     "damage": 50,
     "damageIgnoreDef": 3,
     "interval": 50,
@@ -715,6 +744,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "m110": {
+    "rarelity": "rare",
     "damage": 12,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -731,6 +761,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m202": {
+    "rarelity": "mythic",
     "damage": 30,
     "damageIgnoreDef": 3,
     "interval": 4,
@@ -747,6 +778,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "m249": {
+    "rarelity": "legendary",
     "damage": 10,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -763,6 +795,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m590": {
+    "rarelity": "rare",
     "damage": 2,
     "damageIgnoreDef": 0,
     "interval": 9,
@@ -779,6 +812,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m870": {
+    "rarelity": "uncommon",
     "damage": 2,
     "damageIgnoreDef": 0,
     "interval": 9,
@@ -795,6 +829,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m1014": {
+    "rarelity": "legendary",
     "damage": 2,
     "damageIgnoreDef": 0,
     "interval": 2,
@@ -811,6 +846,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "m1911": {
+    "rarelity": "uncommon",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -827,6 +863,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "mg36": {
+    "rarelity": "legendary",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -843,6 +880,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "mg42": {
+    "rarelity": "mythic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -859,6 +897,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "mosin": {
+    "rarelity": "uncommon",
     "damage": 20,
     "damageIgnoreDef": 0,
     "interval": 30,
@@ -875,6 +914,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "mp5": {
+    "rarelity": "rare",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -891,6 +931,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "mp7": {
+    "rarelity": "legendary",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -907,6 +948,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "mp40": {
+    "rarelity": "common",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -923,6 +965,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "p90": {
+    "rarelity": "common",
     "damage": 20,
     "damageIgnoreDef": 3,
     "interval": 30,
@@ -939,6 +982,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "pkm": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -955,6 +999,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "ppsh": {
+    "rarelity": "uncommon",
     "damage": 5,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -971,6 +1016,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "ptrd": {
+    "rarelity": "epic",
     "damage": 50,
     "damageIgnoreDef": 3,
     "interval": 39,
@@ -987,6 +1033,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "qbz95": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -1003,6 +1050,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "rpg": {
+    "rarelity": "epic",
     "damage": 25,
     "damageIgnoreDef": 3,
     "interval": 30,
@@ -1019,6 +1067,7 @@ export const gunGuide = {
     "damageType": "entityExplosion"
   },
   "rpk": {
+    "rarelity": "uncommon",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -1035,6 +1084,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "saiga12": {
+    "rarelity": "rare",
     "damage": 2,
     "damageIgnoreDef": 0,
     "interval": 4,
@@ -1051,6 +1101,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "scar": {
+    "rarelity": "legendary",
     "damage": 10,
     "damageIgnoreDef": 0,
     "interval": 3,
@@ -1067,6 +1118,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "stg44": {
+    "rarelity": "common",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -1083,6 +1135,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "svd": {
+    "rarelity": "rare",
     "damage": 13,
     "damageIgnoreDef": 0,
     "interval": 7,
@@ -1099,6 +1152,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "tt33": {
+    "rarelity": "rare",
     "damage": 10,
     "damageIgnoreDef": 0,
     "interval": 4,
@@ -1115,6 +1169,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "uzi": {
+    "rarelity": "uncommon",
     "damage": 3,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -1131,6 +1186,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "vz61": {
+    "rarelity": "rare",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -1147,6 +1203,7 @@ export const gunGuide = {
     "damageType": "override"
   },
   "xm8": {
+    "rarelity": "mythic",
     "damage": 16,
     "damageIgnoreDef": 3,
     "interval": 9,

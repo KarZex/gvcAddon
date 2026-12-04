@@ -913,7 +913,7 @@
           "attack_radius": 20.0
         },
         "minecraft:shooter": {
-          "def": "fire:m202"
+          "def": "fire:m202_enemy"
         },
         "minecraft:equipment": {
           "table": "loot_tables/gun/m202.json"
@@ -1129,7 +1129,7 @@
           "attack_radius": 20.0
         },
         "minecraft:shooter": {
-          "def": "fire:p90"
+          "def": "fire:p90_enemy"
         },
         "minecraft:equipment": {
           "table": "loot_tables/gun/p90.json"
@@ -1219,7 +1219,7 @@
           "attack_radius": 20.0
         },
         "minecraft:shooter": {
-          "def": "fire:rpg"
+          "def": "fire:rpg_enemy"
         },
         "minecraft:equipment": {
           "table": "loot_tables/gun/rpg.json"
@@ -1414,7 +1414,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:37mmd"
+          "def": "fire:37mmd_enemy"
         }
       },
       "47mm": {
@@ -1444,7 +1444,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:57mmd"
+          "def": "fire:57mmd_enemy"
         }
       },
       "76mm": {
@@ -1504,7 +1504,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:100mm"
+          "def": "fire:100mm_enemy"
         }
       },
       "105mmap": {
@@ -1534,7 +1534,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:105mmhe"
+          "def": "fire:105mmhe_enemy"
         }
       },
       "120mmheat": {
@@ -1549,7 +1549,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:120mmheat"
+          "def": "fire:120mmheat_enemy"
         }
       },
       "120mmapfsds": {
@@ -1564,7 +1564,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:120mmapfsds"
+          "def": "fire:120mmapfsds_enemy"
         }
       },
       "125mmheat": {
@@ -1579,7 +1579,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:125mmheat"
+          "def": "fire:125mmheat_enemy"
         }
       },
       "125mmapfsds": {
@@ -1594,7 +1594,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:125mmapfsds"
+          "def": "fire:125mmapfsds_enemy"
         }
       },
       "152mm": {
@@ -1609,7 +1609,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:152mm"
+          "def": "fire:152mm_enemy"
         }
       },
       "20mm": {
@@ -2149,7 +2149,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:37mm"
+          "def": "fire:37mm_enemy"
         }
       },
       "57mm": {
@@ -2164,7 +2164,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:57mm"
+          "def": "fire:57mm_enemy"
         }
       },
       "76mmhe": {
@@ -2179,7 +2179,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:76mmhe"
+          "def": "fire:76mmhe_enemy"
         }
       },
       "127mm": {
@@ -2194,7 +2194,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:127mm"
+          "def": "fire:127mm_enemy"
         }
       },
       "130mm": {
@@ -2209,7 +2209,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:130mm"
+          "def": "fire:130mm_enemy"
         }
       },
       "105mm": {
@@ -2254,7 +2254,7 @@
           "attack_radius": 120.0
         },
         "minecraft:shooter": {
-          "def": "fire:152mms"
+          "def": "fire:152mms_enemy"
         }
       }
     },

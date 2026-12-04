@@ -96,6 +96,8 @@ for row in csv_reader:
         else:
             gunguide_json["gun_types"][f"{gun_type}"].append({ "name": gun_id, "rarelity": Rare })
 
+        gun_rarelity = Rare
+
 
 
         if(gun_ammo == "zex:556m"):
@@ -115,12 +117,7 @@ for row in csv_reader:
         elif(gun_ammo == "zex:40m"):
             ammo_name = "§e40mmGrenade§r"
 
-        Rare = ""
-        if( row[23] == "2" ): Rare = "§a"
-        if( row[23] == "3" ): Rare = "§b"
-        if( row[23] == "4" ): Rare = "§d"
-        if( row[23] == "5" ): Rare = "§6"
-        if( row[23] == "6" ): Rare = "§c"
+
             
         text += "item.gun:{0}={2}{1}§r\n".format(gun_id,row[0],Rare)
 
@@ -199,6 +196,7 @@ for row in csv_reader:
 
             
         gunguide_json["{}".format(gun_id)] = { 
+            "rarelity": gun_rarelity,
             "damage": gun_damage,
             "damageIgnoreDef":gun_ignore,
             "interval":gun_interval,
@@ -816,6 +814,13 @@ for row in csv_reader:
                 gun_entity["minecraft:entity"]["description"]["identifier"] = "fire:ads_{}l".format(gun_id)
                 #gun_entity["minecraft:entity"]["components"]["minecraft:projectile"]["offset"] = [ 0.2,0,-0.5 ]
                 json.dump(gun_entity,f,indent=2)
+        
+        if( gun_break_block == True ):
+            with open("behavior_packs/GVCBedrock/entities/fire/{}_enemy.json".format(gun_id),"w") as f2:
+                gun_entity_enemy = gun_entity.copy()
+                gun_entity_enemy["minecraft:entity"]["description"]["identifier"] = "fire:{}_enemy".format(gun_id)
+                gun_entity_enemy["minecraft:entity"]["component_groups"]["minecraft:exploding"] = {  "minecraft:explode": { "fuse_length": 0,"destroy_affected_by_griefing":True,	 "fuse_lit": True, "power": gun_bomb, "breaks_blocks": False } }
+                json.dump(gun_entity_enemy,f2,indent=2)
 
         # with open("behavior_packs/GVCBedrock/entities/fire/scoped2/adsh_{}.json".format(gun_id),"w") as f:
         #     gun_entity["minecraft:entity"]["description"]["identifier"] = "fire:adsh_{}".format(gun_id)
@@ -920,6 +925,11 @@ for row in csv_reader:
             burst_shots = 1
         if gun_fullauto == 0: 
             burst_interval = 0.05 + gun_interval * 0.05 + 1
+
+            
+        fire_entity = "fire:{}".format(gun_id)
+        if( gun_break_block == True ):
+            fire_entity = "fire:{}_enemy".format(gun_id)
         spawn_entity = {
             "minecraft:behavior.ranged_attack": {
                 "priority": 3,
@@ -932,7 +942,7 @@ for row in csv_reader:
                 "attack_radius": 20.0
             },
             "minecraft:shooter": {
-                "def": "fire:{}".format(gun_id)
+                "def": fire_entity
             },
             "minecraft:equipment": {
                 "table": "loot_tables/gun/{}.json".format(gun_id)
@@ -1316,6 +1326,7 @@ for row in csv_reader2:
             with open("behavior_packs/GVCBedrock/entities/fire/{}.json".format(gun_id),"w") as f:
                 json.dump(gun_entity,f,indent=2)
 
+
         if( "H" not in gun_offset):
             if( "D" in gun_offset ):
                 gun_entity["minecraft:entity"]["description"]["identifier"] = "fire:{}r".format(gun_id)
@@ -1368,8 +1379,20 @@ for row in csv_reader2:
             else:
                 with open("behavior_packs/GVCBedrock/entities/fire/{}.json".format(gun_id),"w") as f:
                     json.dump(gun_entity,f,indent=2)
+        
+        
+        if( gun_break_block == True ):
+            with open("behavior_packs/GVCBedrock/entities/fire/{}_enemy.json".format(gun_id),"w") as f2:
+                gun_entity_enemy = gun_entity.copy()
+                gun_entity_enemy["minecraft:entity"]["description"]["identifier"] = "fire:{}_enemy".format(gun_id)
+                gun_entity_enemy["minecraft:entity"]["component_groups"]["minecraft:exploding"] = {  "minecraft:explode": { "fuse_length": 0,"destroy_affected_by_griefing":True,	 "fuse_lit": True, "power": gun_bomb, "breaks_blocks": False } }
+                json.dump(gun_entity_enemy,f2,indent=2)
         #enemy and allieds
         attack_interval = gun_interval * 0.05
+
+        fire_entity = "fire:{}".format(gun_id)
+        if( gun_break_block == True ):
+            fire_entity = "fire:{}_enemy".format(gun_id)
 
         if( "D" in gun_offset or "Q" in gun_offset ):
             spawn_entity = {
@@ -1384,7 +1407,7 @@ for row in csv_reader2:
                     "attack_radius": 125.0
                 },
                 "minecraft:shooter": {
-                    "def": "fire:{}l".format(gun_id)
+                    "def": "{}".format(fire_entity)
                 }
             }
         else:
@@ -1400,7 +1423,7 @@ for row in csv_reader2:
                     "attack_radius": 125.0
                 },
                 "minecraft:shooter": {
-                    "def": "fire:{}".format(gun_id)
+                    "def": "{}".format(fire_entity)
                 }
             }
         event = {

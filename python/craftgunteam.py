@@ -39,7 +39,7 @@ for row in csv_reader:
         gun_break = int(row[19])
         gun_special = row[21]
 
-        if(row[10] == "T"):
+        if(row[26] == "T"):
             gun_break_block = True
         else:
             gun_break_block = False
@@ -286,6 +286,12 @@ for row in csv_reader:
             burst_shots = 1
         if gun_fullauto == 0: 
             burst_interval = 0.05 + gun_interval * 0.05 + 1
+            
+        fire_entity = "fire:{}".format(gun_id)
+        if( gun_break_block == True ):
+            fire_entity = "fire:{}_enemy".format(gun_id)
+
+
         spawn_entity = {
             "minecraft:behavior.ranged_attack": {
                 "priority": 3,
@@ -298,7 +304,7 @@ for row in csv_reader:
                 "attack_radius": 20.0
             },
             "minecraft:shooter": {
-                "def": "fire:{}".format(gun_id)
+                "def": fire_entity
             },
             "minecraft:equipment": {
                 "table": "loot_tables/gun/{}.json".format(gun_id)
@@ -504,7 +510,7 @@ for row in csv_reader2:
         else:
             gun_break_block = False
         #player
-        if(  gun_offset == "D"  ):
+        if(  "D" in gun_offset  ):
             spawn_entity = { 
                 "minecraft:spawn_entity":{
                     "entities": [
@@ -673,6 +679,9 @@ for row in csv_reader2:
         #enemy and allieds
         attack_interval = gun_interval * 0.05
 
+        fire_entity = "fire:{}".format(gun_id)
+        if( gun_break_block == True ):
+            fire_entity = "fire:{}_enemy".format(gun_id)
         spawn_entity = {
             "minecraft:behavior.ranged_attack": {
                 "priority": 1,
@@ -685,7 +694,7 @@ for row in csv_reader2:
                 "attack_radius": 120.0
             },
             "minecraft:shooter": {
-                "def": "fire:{}".format(gun_id)
+                "def": fire_entity
             }
         }
         event = {

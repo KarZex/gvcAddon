@@ -250,6 +250,7 @@
     ]
   },
   "aa12": {
+    "rarelity": "legendary",
     "damage": 2,
     "damageIgnoreDef": 0,
     "interval": 3,
@@ -266,6 +267,7 @@
     "damageType": "override"
   },
   "ak12": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -282,6 +284,7 @@
     "damageType": "override"
   },
   "ak47": {
+    "rarelity": "uncommon",
     "damage": 7,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -298,6 +301,7 @@
     "damageType": "override"
   },
   "ak102": {
+    "rarelity": "rare",
     "damage": 7,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -314,6 +318,7 @@
     "damageType": "override"
   },
   "an94": {
+    "rarelity": "rare",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -330,6 +335,7 @@
     "damageType": "override"
   },
   "awm": {
+    "rarelity": "rare",
     "damage": 25,
     "damageIgnoreDef": 0,
     "interval": 30,
@@ -346,6 +352,7 @@
     "damageType": "override"
   },
   "compoundbow": {
+    "rarelity": "mythic",
     "damage": 20,
     "damageIgnoreDef": 3,
     "interval": 15,
@@ -362,6 +369,7 @@
     "damageType": "entityExplosion"
   },
   "dp28": {
+    "rarelity": "rare",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -378,6 +386,7 @@
     "damageType": "override"
   },
   "famas": {
+    "rarelity": "legendary",
     "damage": 30,
     "damageIgnoreDef": 3,
     "interval": 19,
@@ -394,6 +403,7 @@
     "damageType": "entityExplosion"
   },
   "fgm148": {
+    "rarelity": "legendary",
     "damage": 50,
     "damageIgnoreDef": 3,
     "interval": 2,
@@ -410,6 +420,7 @@
     "damageType": "entityExplosion"
   },
   "fim92": {
+    "rarelity": "legendary",
     "damage": 30,
     "damageIgnoreDef": 3,
     "interval": 2,
@@ -426,6 +437,7 @@
     "damageType": "entityExplosion"
   },
   "g36": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -442,6 +454,7 @@
     "damageType": "override"
   },
   "g3a3": {
+    "rarelity": "uncommon",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 3,
@@ -458,6 +471,7 @@
     "damageType": "override"
   },
   "glock17": {
+    "rarelity": "epic",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -474,6 +488,7 @@
     "damageType": "override"
   },
   "glock18": {
+    "rarelity": "epic",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -490,6 +505,7 @@
     "damageType": "override"
   },
   "hk416": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -506,6 +522,7 @@
     "damageType": "override"
   },
   "lazer": {
+    "rarelity": "mythic",
     "damage": 100,
     "damageIgnoreDef": 3,
     "interval": 30,
@@ -522,6 +539,7 @@
     "damageType": "entityExplosion"
   },
   "lewis": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -538,6 +556,7 @@
     "damageType": "override"
   },
   "m4": {
+    "rarelity": "rare",
     "damage": 7,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -554,6 +573,7 @@
     "damageType": "override"
   },
   "m4a1": {
+    "rarelity": "rare",
     "damage": 7,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -570,6 +590,7 @@
     "damageType": "override"
   },
   "m9": {
+    "rarelity": "common",
     "damage": 5,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -586,6 +607,7 @@
     "damageType": "override"
   },
   "m10": {
+    "rarelity": "rare",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -602,6 +624,7 @@
     "damageType": "override"
   },
   "m14": {
+    "rarelity": "uncommon",
     "damage": 12,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -618,6 +641,7 @@
     "damageType": "override"
   },
   "m16a1": {
+    "rarelity": "common",
     "damage": 5,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -634,6 +658,7 @@
     "damageType": "override"
   },
   "m16a4": {
+    "rarelity": "legendary",
     "damage": 9,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -650,6 +675,7 @@
     "damageType": "override"
   },
   "m60": {
+    "rarelity": "common",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -666,6 +692,7 @@
     "damageType": "override"
   },
   "m72": {
+    "rarelity": "uncommon",
     "damage": 40,
     "damageIgnoreDef": 3,
     "interval": 30,
@@ -682,6 +709,7 @@
     "damageType": "entityExplosion"
   },
   "m79": {
+    "rarelity": "uncommon",
     "damage": 30,
     "damageIgnoreDef": 3,
     "interval": 30,
@@ -698,6 +726,7 @@
     "damageType": "entityExplosion"
   },
   "m82": {
+    "rarelity": "mythic",
     "damage": 50,
     "damageIgnoreDef": 3,
     "interval": 50,
@@ -714,6 +743,7 @@
     "damageType": "entityExplosion"
   },
   "m110": {
+    "rarelity": "rare",
     "damage": 12,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -730,6 +760,7 @@
     "damageType": "override"
   },
   "m202": {
+    "rarelity": "mythic",
     "damage": 30,
     "damageIgnoreDef": 3,
     "interval": 4,
@@ -746,6 +777,7 @@
     "damageType": "entityExplosion"
   },
   "m249": {
+    "rarelity": "legendary",
     "damage": 10,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -762,6 +794,7 @@
     "damageType": "override"
   },
   "m590": {
+    "rarelity": "rare",
     "damage": 2,
     "damageIgnoreDef": 0,
     "interval": 9,
@@ -778,6 +811,7 @@
     "damageType": "override"
   },
   "m870": {
+    "rarelity": "uncommon",
     "damage": 2,
     "damageIgnoreDef": 0,
     "interval": 9,
@@ -794,6 +828,7 @@
     "damageType": "override"
   },
   "m1014": {
+    "rarelity": "legendary",
     "damage": 2,
     "damageIgnoreDef": 0,
     "interval": 2,
@@ -810,6 +845,7 @@
     "damageType": "override"
   },
   "m1911": {
+    "rarelity": "uncommon",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -826,6 +862,7 @@
     "damageType": "override"
   },
   "mg36": {
+    "rarelity": "legendary",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -842,6 +879,7 @@
     "damageType": "override"
   },
   "mg42": {
+    "rarelity": "mythic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -858,6 +896,7 @@
     "damageType": "override"
   },
   "mosin": {
+    "rarelity": "uncommon",
     "damage": 20,
     "damageIgnoreDef": 0,
     "interval": 30,
@@ -874,6 +913,7 @@
     "damageType": "override"
   },
   "mp5": {
+    "rarelity": "rare",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -890,6 +930,7 @@
     "damageType": "override"
   },
   "mp7": {
+    "rarelity": "legendary",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -906,6 +947,7 @@
     "damageType": "override"
   },
   "mp40": {
+    "rarelity": "common",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -922,6 +964,7 @@
     "damageType": "override"
   },
   "p90": {
+    "rarelity": "common",
     "damage": 20,
     "damageIgnoreDef": 3,
     "interval": 30,
@@ -938,6 +981,7 @@
     "damageType": "entityExplosion"
   },
   "pkm": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -954,6 +998,7 @@
     "damageType": "override"
   },
   "ppsh": {
+    "rarelity": "uncommon",
     "damage": 5,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -970,6 +1015,7 @@
     "damageType": "override"
   },
   "ptrd": {
+    "rarelity": "epic",
     "damage": 50,
     "damageIgnoreDef": 3,
     "interval": 39,
@@ -986,6 +1032,7 @@
     "damageType": "entityExplosion"
   },
   "qbz95": {
+    "rarelity": "epic",
     "damage": 8,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -1002,6 +1049,7 @@
     "damageType": "override"
   },
   "rpg": {
+    "rarelity": "epic",
     "damage": 25,
     "damageIgnoreDef": 3,
     "interval": 30,
@@ -1018,6 +1066,7 @@
     "damageType": "entityExplosion"
   },
   "rpk": {
+    "rarelity": "uncommon",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -1034,6 +1083,7 @@
     "damageType": "override"
   },
   "saiga12": {
+    "rarelity": "rare",
     "damage": 2,
     "damageIgnoreDef": 0,
     "interval": 4,
@@ -1050,6 +1100,7 @@
     "damageType": "override"
   },
   "scar": {
+    "rarelity": "legendary",
     "damage": 10,
     "damageIgnoreDef": 0,
     "interval": 3,
@@ -1066,6 +1117,7 @@
     "damageType": "override"
   },
   "stg44": {
+    "rarelity": "common",
     "damage": 6,
     "damageIgnoreDef": 0,
     "interval": 1,
@@ -1082,6 +1134,7 @@
     "damageType": "override"
   },
   "svd": {
+    "rarelity": "rare",
     "damage": 13,
     "damageIgnoreDef": 0,
     "interval": 7,
@@ -1098,6 +1151,7 @@
     "damageType": "override"
   },
   "tt33": {
+    "rarelity": "rare",
     "damage": 10,
     "damageIgnoreDef": 0,
     "interval": 4,
@@ -1114,6 +1168,7 @@
     "damageType": "override"
   },
   "uzi": {
+    "rarelity": "uncommon",
     "damage": 3,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -1130,6 +1185,7 @@
     "damageType": "override"
   },
   "vz61": {
+    "rarelity": "rare",
     "damage": 4,
     "damageIgnoreDef": 0,
     "interval": 0,
@@ -1146,6 +1202,7 @@
     "damageType": "override"
   },
   "xm8": {
+    "rarelity": "mythic",
     "damage": 16,
     "damageIgnoreDef": 3,
     "interval": 9,
