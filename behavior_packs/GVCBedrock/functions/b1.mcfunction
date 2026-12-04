@@ -27,6 +27,8 @@ execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:zsu23] run event entity @
 
 execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:2k22] run event entity @s 30mmmcair
 
+execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:puma] run event entity @s 30mmmc
+
 execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:panzer] run event entity @s 76mm
 
 execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:kv2] run event entity @s 152mm
@@ -34,6 +36,8 @@ execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:kv2] run event entity @s 
 execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:m1_abrams] run event entity @s 120mmheat
 
 execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:m1a2] run event entity @s 120mmapfsds
+
+execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:leopard2a6] run event entity @s 120mmapfsds
 
 execute as @s[tag=!ride] if entity @e[r=4,type=vehicle:m41] run event entity @s 85mm
 

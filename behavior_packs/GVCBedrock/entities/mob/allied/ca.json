@@ -3966,6 +3966,11 @@
           "command": "ride @s summon_ride vehicle:2k22 no_ride_change summon_enemy"
         }
       },
+      "vehicle:puma": {
+        "queue_command": {
+          "command": "ride @s summon_ride vehicle:puma no_ride_change summon_enemy"
+        }
+      },
       "vehicle:panzer": {
         "queue_command": {
           "command": "ride @s summon_ride vehicle:panzer no_ride_change summon_enemy"
@@ -3984,6 +3989,11 @@
       "vehicle:m1a2": {
         "queue_command": {
           "command": "ride @s summon_ride vehicle:m1a2 no_ride_change summon_enemy"
+        }
+      },
+      "vehicle:leopard2a6": {
+        "queue_command": {
+          "command": "ride @s summon_ride vehicle:leopard2a6 no_ride_change summon_enemy"
         }
       },
       "vehicle:m41": {

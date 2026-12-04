@@ -1378,6 +1378,12 @@
     },
     "yak23kai": {
       "textures": "textures/items/vehicle/yak23kai"
+    },
+    "leopard2a6": {
+      "textures": "textures/items/vehicle/leopard2a6"
+    },
+    "puma": {
+      "textures": "textures/items/vehicle/puma"
     }
   }
 }

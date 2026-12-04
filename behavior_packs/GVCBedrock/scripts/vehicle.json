@@ -52,6 +52,10 @@
       {
         "name": "2k22",
         "rarelity": "uncommon"
+      },
+      {
+        "name": "puma",
+        "rarelity": "uncommon"
       }
     ],
     "tank": [
@@ -69,6 +73,10 @@
       },
       {
         "name": "m1a2",
+        "rarelity": "legendary"
+      },
+      {
+        "name": "leopard2a6",
         "rarelity": "legendary"
       },
       {
@@ -627,6 +635,32 @@
     "v_subtype": "spgaa",
     "v_rare": "uncommon"
   },
+  "puma": {
+    "type": "apc",
+    "health": 200,
+    "speed": 0.2,
+    "member": 1,
+    "v_antibullet": 2,
+    "v_turn": 0.0,
+    "Weapon1": "30mmmc",
+    "Weapon1_cool": 5,
+    "Weapon1_ammo": 30,
+    "Weapon2": "agmissile",
+    "Weapon2_cool": 20,
+    "Weapon2_ammo": 2,
+    "Weapon3": "",
+    "Weapon3_cool": 0,
+    "Weapon3_ammo": 0,
+    "Weapon4": "",
+    "Weapon4_cool": 0,
+    "Weapon4_ammo": 0,
+    "turn": 0.0,
+    "gattack": 7,
+    "coolTime": 180,
+    "stalth": 1,
+    "v_subtype": "ifv",
+    "v_rare": "uncommon"
+  },
   "panzer": {
     "type": "tank",
     "health": 100,
@@ -708,6 +742,32 @@
   "m1a2": {
     "type": "tank",
     "health": 450,
+    "speed": 0.2,
+    "member": 1,
+    "v_antibullet": 3,
+    "v_turn": 0.0,
+    "Weapon1": "120mmapfsds",
+    "Weapon1_cool": 60,
+    "Weapon1_ammo": 5,
+    "Weapon2": "vmg",
+    "Weapon2_cool": 1,
+    "Weapon2_ammo": 30,
+    "Weapon3": "tankg",
+    "Weapon3_cool": 300,
+    "Weapon3_ammo": 4,
+    "Weapon4": "",
+    "Weapon4_cool": 0,
+    "Weapon4_ammo": 0,
+    "turn": 0.0,
+    "gattack": 20,
+    "coolTime": 300,
+    "stalth": 1,
+    "v_subtype": "mbt",
+    "v_rare": "legendary"
+  },
+  "leopard2a6": {
+    "type": "tank",
+    "health": 550,
     "speed": 0.2,
     "member": 1,
     "v_antibullet": 3,

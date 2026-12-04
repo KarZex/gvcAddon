@@ -725,22 +725,22 @@ for row in csv_reader3:
     row_count += 1
 
 
-with open("behavior_packs/GVCBedrockTeam/entities/player.json","w") as f:
+with open("behavior_packs/GVCBedrock/entities/player.json","w") as f:
     json.dump(player_json,f,indent=2)
 
 
-with open("behavior_packs/GVCBedrockTeam/entities/mob/allied/ca.json","w") as f:
+with open("behavior_packs/GVCBedrock/entities/mob/allied/ca.json","w") as f:
     json.dump(ca_json,f,indent=2)
 
 
-with open("behavior_packs/GVCBedrockTeam/entities/mob/allied/pmc.json","w") as f:
+with open("behavior_packs/GVCBedrock/entities/mob/allied/pmc.json","w") as f:
     json.dump(pmc_json,f,indent=2)
 
-with open("behavior_packs/GVCBedrockTeam/entities/mob/allied/pmc_red.json","w") as f:
+with open("behavior_packs/GVCBedrock/entities/mob/allied/pmc_red.json","w") as f:
     json.dump(pmc_red_json,f,indent=2)
-with open("behavior_packs/GVCBedrockTeam/entities/mob/allied/pmc_blue.json","w") as f:
+with open("behavior_packs/GVCBedrock/entities/mob/allied/pmc_blue.json","w") as f:
     json.dump(pmc_blue_json,f,indent=2)
-with open("behavior_packs/GVCBedrockTeam/entities/mob/allied/pmc_green.json","w") as f:
+with open("behavior_packs/GVCBedrock/entities/mob/allied/pmc_green.json","w") as f:
     json.dump(pmc_green_json,f,indent=2)
-with open("behavior_packs/GVCBedrockTeam/entities/mob/allied/pmc_yellow.json","w") as f:
+with open("behavior_packs/GVCBedrock/entities/mob/allied/pmc_yellow.json","w") as f:
     json.dump(pmc_yellow_json,f,indent=2)

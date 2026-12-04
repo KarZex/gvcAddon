@@ -651,6 +651,12 @@
     },
     "spawn_vehicle_yak23kai": {
       "textures": "textures/spawn/vehicle_yak23kai"
+    },
+    "spawn_vehicle_leopard2a6": {
+      "textures": "textures/spawn/vehicle_leopard2a6"
+    },
+    "spawn_vehicle_puma": {
+      "textures": "textures/spawn/vehicle_puma"
     }
   }
 }

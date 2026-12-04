@@ -18,10 +18,7 @@ a_func = func.read()
 vehicle_weapon = ""
 gun_desc = ""
 
-player_json = json.load(open("tool/player.json","r"))
 ga_json = json.load(open("tool/ga.json","r"))
-ca_json = json.load(open("tool/ca.json","r"))
-pmc_json = json.load(open("tool/pmc.json","r"))
 
 gunguide_json = {
     "gun_types":{
@@ -252,9 +249,6 @@ for row in csv_reader:
                 ]
             }
         }
-        player_json["minecraft:entity"]["component_groups"]["fire:{}".format(gun_id)] = spawn_entity
-        player_json["minecraft:entity"]["events"]["fire:{}".format(gun_id)] = event
-
         if( "Sga" in gun_special ):
             gundata_json["{}_frag".format(gun_id)] = { 
                 "damage": gun_damage * 1.8,
@@ -304,8 +298,6 @@ for row in csv_reader:
                     ]
                 }
             }
-            player_json["minecraft:entity"]["component_groups"]["fire:{}_frag".format(gun_id)] = spawn_entity
-            player_json["minecraft:entity"]["events"]["fire:{}_frag".format(gun_id)] = event 
 
             gundata_json["{}_srag".format(gun_id)] = { 
                 "damage": gun_damage * 14,
@@ -355,8 +347,6 @@ for row in csv_reader:
                     ]
                 }
             }
-            player_json["minecraft:entity"]["component_groups"]["fire:{}_srag".format(gun_id)] = spawn_entity
-            player_json["minecraft:entity"]["events"]["fire:{}_srag".format(gun_id)] = event 
 
             gundata_json["{}_db".format(gun_id)] = { 
                 "damage": float(gun_damage * 0.75),
@@ -406,8 +396,6 @@ for row in csv_reader:
                     ]
                 }
             }
-            player_json["minecraft:entity"]["component_groups"]["fire:{}_db".format(gun_id)] = spawn_entity
-            player_json["minecraft:entity"]["events"]["fire:{}_db".format(gun_id)] = event 
 
         if( "P" in gun_special ):
             
@@ -444,8 +432,6 @@ for row in csv_reader:
                     ]
                 }
             }
-            player_json["minecraft:entity"]["component_groups"]["fire:{}_l".format(gun_id)] = spawn_entity_l
-            player_json["minecraft:entity"]["events"]["fire:{}_l".format(gun_id)] = event_l
 
         #animation controllers data
         if( "P" in gun_special ):
@@ -988,11 +974,6 @@ for row in csv_reader:
 
         ga_json["minecraft:entity"]["component_groups"]["{}".format(gun_id)] = spawn_entity
         ga_json["minecraft:entity"]["events"]["{}".format(gun_id)] = event
-        ca_json["minecraft:entity"]["component_groups"]["{}".format(gun_id)] = spawn_entity
-        ca_json["minecraft:entity"]["events"]["{}".format(gun_id)] = event
-        pmc_json["minecraft:entity"]["component_groups"]["{}".format(gun_id)] = spawn_entity
-        pmc_json["minecraft:entity"]["events"]["{}".format(gun_id)] = event
-        pmc_json["minecraft:entity"]["components"]["minecraft:interact"]["interactions"].append(PMC_weapon_change)
 
         with open("resource_packs/GVCBedrock/entity/gun/ak12.json","r") as f:
             gun_entity = json.load(f)
@@ -1294,8 +1275,6 @@ for row in csv_reader2:
                 ]
             }
         }
-        player_json["minecraft:entity"]["component_groups"]["fire:{}".format(gun_id)] = spawn_entity
-        player_json["minecraft:entity"]["events"]["fire:{}".format(gun_id)] = event
         
         #Gundata fot JS
         #Gundata fot JS
@@ -1433,10 +1412,6 @@ for row in csv_reader2:
         }
         ga_json["minecraft:entity"]["component_groups"]["{}".format(gun_id)] = spawn_entity
         ga_json["minecraft:entity"]["events"]["{}".format(gun_id)] = event
-        ca_json["minecraft:entity"]["component_groups"]["{}".format(gun_id)] = spawn_entity
-        ca_json["minecraft:entity"]["events"]["{}".format(gun_id)] = event
-        pmc_json["minecraft:entity"]["component_groups"]["{}".format(gun_id)] = spawn_entity
-        pmc_json["minecraft:entity"]["events"]["{}".format(gun_id)] = event
         if( "H" not in gun_offset ):
             with open("resource_packs/GVCBedrock/entity/gun/ak12.json","r") as f:
                 gun_entity = json.load(f)
@@ -1495,8 +1470,6 @@ for row in csv_reader3:
 
 
         ga_json["minecraft:entity"]["events"]["vehicle:{}".format(v_id)] = { "queue_command": { "command": "ride @s summon_ride vehicle:{} no_ride_change summon_enemy".format(v_id) } }
-        ca_json["minecraft:entity"]["events"]["vehicle:{}".format(v_id)] = { "queue_command": { "command": "ride @s summon_ride vehicle:{} no_ride_change summon_enemy".format(v_id) } }
-        pmc_json["minecraft:entity"]["events"]["vehicle:{}".format(v_id)] = { "queue_command": { "command": "ride @s summon_ride vehicle:{} no_ride_change summon_enemy".format(v_id) } }
     
     row_count += 1
 
@@ -1505,8 +1478,6 @@ for row in csv_reader3:
 with open("behavior_packs/GVCBedrock/scripts/gun.json","w") as f:
     json.dump(gundata_json,f,indent=2)
 
-with open("behavior_packs/GVCBedrock/entities/player.json","w") as f:
-    json.dump(player_json,f,indent=2)
 
 with open("behavior_packs/GVCBedrock/animation_controllers/guns.json","w") as f:
     json.dump(BP_animation,f,indent=2)
@@ -1514,14 +1485,9 @@ with open("behavior_packs/GVCBedrock/animation_controllers/guns.json","w") as f:
 with open("behavior_packs/GVCBedrock/animation_controllers/hold.json","w") as f:
     json.dump(BP_animation_hold,f,indent=2)
 
-with open("behavior_packs/GVCBedrock/entities/mob/allied/ca.json","w") as f:
-    json.dump(ca_json,f,indent=2)
 
 with open("behavior_packs/GVCBedrock/entities/mob/enemy/ga.json","w") as f:
     json.dump(ga_json,f,indent=2)
-
-with open("behavior_packs/GVCBedrock/entities/mob/allied/pmc.json","w") as f:
-    json.dump(pmc_json,f,indent=2)
 
 
 with open("resource_packs/GVCBedrock/textures/item_texture.json","w") as f:

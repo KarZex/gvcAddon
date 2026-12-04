@@ -51,7 +51,6 @@ execute as @s[tag=!startedv5] run scoreboard players set @s weapon4 0
 execute as @s[tag=!startedv5] run scoreboard players set @s weapon4_max 0
 execute as @s[tag=!startedv5] run scoreboard players set @s weapon4_reload 0
 execute as @s[tag=!startedv5] run scoreboard players set @s flag 0
-execute as @s[tag=!startedv5] run scoreboard players set @s vehicle_cool 0
 execute as @s[tag=!startedv5] run scoreboard players set @s rise 0
 execute as @s[tag=!startedv5] run scoreboard players set @s out 10
 execute as @s[tag=!startedv5] run scoreboard players set @s antiMining 0

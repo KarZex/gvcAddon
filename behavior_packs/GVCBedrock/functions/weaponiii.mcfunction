@@ -14,6 +14,13 @@ execute if entity @e[r=7,type=vehicle:m1a2] run scoreboard players add @s[scores
 execute if entity @e[r=7,type=vehicle:m1a2] run scoreboard players set @s weaponiii_max 4
 execute if entity @e[r=7,type=vehicle:m1a2] run scoreboard players set @s weaponiii_cool 301
 
+execute if entity @e[r=7,type=vehicle:leopard2a6] run event entity @s[scores={weaponiii=..4}] fire:tankg
+
+execute if entity @e[r=7,type=vehicle:leopard2a6] run scoreboard players add @s[scores={weaponiii=..4}] weaponiii 1
+
+execute if entity @e[r=7,type=vehicle:leopard2a6] run scoreboard players set @s weaponiii_max 4
+execute if entity @e[r=7,type=vehicle:leopard2a6] run scoreboard players set @s weaponiii_cool 301
+
 execute if entity @e[r=7,type=vehicle:t72] run event entity @s[scores={weaponiii=..4}] fire:tankg
 
 execute if entity @e[r=7,type=vehicle:t72] run scoreboard players add @s[scores={weaponiii=..4}] weaponiii 1

@@ -621,6 +621,14 @@ entity.vehicle:yak23kai.name=Yak-23改
 item.spawn_egg.entity.vehicle:yak23kai.name=Yak-23改
 tile.gvcv5:spawn_vehicle_yak23kai.name=Yak-23改
 item.vehicle:yak23kai_spawn_egg=Yak-23改
+entity.vehicle:leopard2a6.name=レオパルト2A6
+item.spawn_egg.entity.vehicle:leopard2a6.name=レオパルト2A6
+tile.gvcv5:spawn_vehicle_leopard2a6.name=レオパルト2A6
+item.vehicle:leopard2a6_spawn_egg=レオパルト2A6
+entity.vehicle:puma.name=プーマ装甲歩兵戦闘車
+item.spawn_egg.entity.vehicle:puma.name=プーマ装甲歩兵戦闘車
+tile.gvcv5:spawn_vehicle_puma.name=プーマ装甲歩兵戦闘車
+item.vehicle:puma_spawn_egg=プーマ装甲歩兵戦闘車
 
 
 ### Tile name ###
