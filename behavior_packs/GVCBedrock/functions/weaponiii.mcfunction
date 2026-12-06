@@ -147,7 +147,7 @@ execute if entity @e[r=7,type=vehicle:yak23kai] run scoreboard players add @s[sc
 execute if entity @e[r=7,type=vehicle:yak23kai] run scoreboard players set @s weaponiii_max 1
 execute if entity @e[r=7,type=vehicle:yak23kai] run scoreboard players set @s weaponiii_cool 201
 
-execute if entity @e[r=7,type=vehicle:st1_pmc] run event entity @s[scores={weaponiii=..5}] fire:37mmd
+execute if entity @e[r=7,type=vehicle:st1_pmc] run event entity @s[scores={weaponiii=..5}] fire:37mmd2
 
 execute if entity @e[r=7,type=vehicle:st1_pmc] run scoreboard players add @s[scores={weaponiii=..5}] weaponiii 1
 

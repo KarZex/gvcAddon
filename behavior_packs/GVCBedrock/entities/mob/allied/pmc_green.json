@@ -2256,6 +2256,21 @@
         "minecraft:shooter": {
           "def": "fire:152mms_enemy"
         }
+      },
+      "37mmd2": {
+        "minecraft:behavior.ranged_attack": {
+          "priority": 1,
+          "burst_shots": 3,
+          "burst_interval": 1.0,
+          "charge_charged_trigger": 0.0,
+          "charge_shoot_trigger": 0.0,
+          "attack_interval_min": 5,
+          "attack_interval_max": 10,
+          "attack_radius": 120.0
+        },
+        "minecraft:shooter": {
+          "def": "fire:37mmd2_enemy"
+        }
       }
     },
     "components": {
@@ -5134,6 +5149,13 @@
         "add": {
           "component_groups": [
             "152mms"
+          ]
+        }
+      },
+      "37mmd2": {
+        "add": {
+          "component_groups": [
+            "37mmd2"
           ]
         }
       }

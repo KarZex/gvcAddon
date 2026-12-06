@@ -2001,7 +2001,7 @@ export const vehicleData = {
     "Weapon2": "7.62mmmgs",
     "Weapon2_cool": 1,
     "Weapon2_ammo": 30,
-    "Weapon3": "37mmd",
+    "Weapon3": "37mmd2",
     "Weapon3_cool": 10,
     "Weapon3_ammo": 5,
     "Weapon4": "tankg",

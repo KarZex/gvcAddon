@@ -754,6 +754,58 @@ system.afterEvents.scriptEventReceive.subscribe( e => {
 		gvcv5AddTeamList(user,to);
 
 	}
+	else if( e.id == "gvcv5:player_list" && !e.sourceEntity.hasTag(`down`) ){
+		const user = e.sourceEntity;
+		const form = new ActionFormData();
+		const team = e.message;
+		form.title(`script.gvcv5.phone_teamList.name`);
+		const PlayerList = world.getAllPlayers();
+		let playernames = []
+		for( const player of PlayerList ){
+			form.button(player.nameTag);
+			playernames.push(`${player.name}`);
+		}
+		form.button(`script.gvcv5.phone_back.name`);
+		form.show(user).then( result => {
+			if ( !result.canceled ){
+				if( result.selection != PlayerList.length ){
+					const target = world.getPlayers({ name:playernames[result.selection] })[0];
+					const form = new ActionFormData();
+					form.title(`${target.nameTag}`);
+					let itemRawText = [];
+					itemRawText.push({ translate: `script.gvcv5:player_team.name` });
+					itemRawText.push({ translate: `script.gvcv5:${getTeam(target)}_desc.name` });
+					itemRawText.push({ text: `\n` });
+					itemRawText.push({ translate: `script.gvcv5:player_locale.name` });
+					itemRawText.push({ text: `${target.clientSystemInfo.locale}` });
+					itemRawText.push({ text: `\n` });
+					itemRawText.push({ translate: `script.gvcv5:player_maxRenderDistance.name` });
+					itemRawText.push({ text: `${target.clientSystemInfo.maxRenderDistance}` });
+					itemRawText.push({ text: `\n` });
+					itemRawText.push({ translate: `script.gvcv5:player_ram.name` });
+					itemRawText.push({ translate: `script.gvcv5:player_ram_${target.clientSystemInfo.memoryTier}.name` });
+					itemRawText.push({ text: `\n` });
+					itemRawText.push({ translate: `script.gvcv5:player_platform.name` });
+					itemRawText.push({ translate: `script.gvcv5:player_platform_${target.clientSystemInfo.platformType}.name` });
+					itemRawText.push({ text: `\n` });
+					itemRawText.push({ translate: `script.gvcv5:player_inputmode.name` });
+					itemRawText.push({ translate: `script.gvcv5:player_inputmode_${target.inputInfo.lastInputModeUsed}.name` });
+					itemRawText.push({ text: `\n` });
+					form.body({ rawtext: itemRawText });
+					form.button(`script.gvcv5.phone_back.name`);
+					form.show(user).then( result2 => {
+						if ( !result2.canceled ){
+							user.runCommand(`scriptevent gvcv5:player_list ${team}`);
+						}
+					} )
+				}
+				else{
+					user.runCommand(`scriptevent gvcv5:phone_noteam ${team}`);
+				}
+			}
+		} )
+
+	}
 	else if( e.id == "gvcv5:phone_noteam" && !e.sourceEntity.hasTag(`down`) ){
 		const user = e.sourceEntity;
 		const team = e.message;
@@ -780,31 +832,7 @@ system.afterEvents.scriptEventReceive.subscribe( e => {
 				}
 				// Team List
 				else if( r.selection == 1 ){
-					const form = new ActionFormData();
-					form.title(`script.gvcv5.phone_teamList.name`);
-					let itemRawText = []
-					for( const Ally of world.getPlayers({ families: [ "red" ] }) ){
-						itemRawText.push({ text: `§c${Ally.nameTag}§r\n` });
-					}
-					for( const Ally of world.getPlayers({ families: [ "blue" ] }) ){
-						itemRawText.push({ text: `§9${Ally.nameTag}§r\n` });
-					}
-					for( const Ally of world.getPlayers({ families: [ "green" ] }) ){
-						itemRawText.push({ text: `§a${Ally.nameTag}§r\n` });
-					}
-					for( const Ally of world.getPlayers({ families: [ "yellow" ] }) ){
-						itemRawText.push({ text: `§e${Ally.nameTag}§r\n` });
-					}
-					for( const Ally of world.getPlayers({ families: [ "noteam" ] }) ){
-						itemRawText.push({ text: `${Ally.nameTag}\n` });
-					}
-					form.body({ rawtext: itemRawText});
-					form.button(`script.gvcv5.phone_back.name`);
-					form.show(user).then( result => {
-						if ( !result.canceled ){
-							user.runCommand(`scriptevent gvcv5:phone_noteam ${team}`);
-						}
-					} )
+					user.runCommand(`scriptevent gvcv5:player_list ${team}`);
 				}
 				// Progress
 				else if( r.selection == 2 ){

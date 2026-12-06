@@ -1,4 +1,4 @@
-import { world, system, EquipmentSlot, EntityComponentTypes,GameMode, EntityInitializationCause, ItemComponent, ItemComponentTypes, TicksPerSecond, EffectType, EffectTypes, EntityDamageCause  } from "@minecraft/server";
+import { world, system, EquipmentSlot, EntityComponentTypes,GameMode,  ItemComponent, ItemComponentTypes, TicksPerSecond, EffectType, EffectTypes, EntityDamageCause, EntitySwingSource  } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { gunData } from "./guns";
 import { gunAttach } from "./gunAttach"
@@ -625,6 +625,92 @@ world.afterEvents.entitySpawn.subscribe( async e => {
 		catch{}
 
 	}
+} )
+//Reload
+world.afterEvents.playerSwingStart.subscribe( e => {
+	const p = e.player;
+	const gun = e.heldItemStack;
+	if( gun != undefined && gun.typeId.includes(`gun:`) ){
+		if( e.swingSource == EntitySwingSource.Attack || e.swingSource == EntitySwingSource.Mine ){
+			const gunName = gun.typeId.replace(`gun:`,``);
+			const dmgCom = gun.getComponent(ItemComponentTypes.Durability)
+			const damage = dmgCom.damage;
+			const isOffhand = ( p.getComponent(EntityComponentTypes.Equippable).getEquipment(EquipmentSlot.Offhand) != undefined );
+			const reloadTime = gunData[`${gunName}`]["reloadTime"] + getRemvereloadTime(p.getProperty(`zex:grip`));
+			const Ammo = gunData[`${gunName}`]["bullet"];
+			const ench = gun.getComponent(ItemComponentTypes.Enchantable);
+			let c = 0;
+			if( damage > 0 ){
+				for(let i = 0; i < 36; i++){
+					let Haditem = p.getComponent("inventory").container.getItem(i);
+					if( Haditem != undefined && Haditem.typeId === Ammo ){
+						c += p.getComponent("inventory").container.getItem(i).amount;
+					}
+				}
+				if( isOffhand &&p.getComponent(EntityComponentTypes.Equippable).getEquipment(EquipmentSlot.Offhand).typeId == gun.typeId ){
+					c = Math.floor(c/2);
+				}
+				if( world.getDynamicProperty(`gvcv5:doBulletSpend`) == false ){
+					p.addEffect("slowness", reloadTime,{ amplifier: 2 });
+					p.addTag("reload")
+					gun.getComponent(ItemComponentTypes.Durability).damage = 0;
+					p.getComponent(EntityComponentTypes.Equippable).setEquipment(EquipmentSlot.Mainhand,gun);
+					if( isOffhand && p.getComponent(EntityComponentTypes.Equippable).getEquipment(EquipmentSlot.Offhand).typeId == gun.typeId ){
+						let gunOff = p.getComponent(EntityComponentTypes.Equippable).getEquipment(EquipmentSlot.Offhand);
+						gunOff.getComponent(ItemComponentTypes.Durability).damage = 0
+						p.getComponent(EntityComponentTypes.Equippable).getEquipmentSlot(EquipmentSlot.Offhand).setItem(gunOff);
+					}
+					world.scoreboard.getObjective("reloading").setScore(p,Number(reloadTime));
+					p.runCommand("playsound reload.ak47 @s ~~~ ");
+				}
+				else if( ench.hasEnchantment(`minecraft:infinity`) ){
+					p.addEffect("slowness", reloadTime,{ amplifier: 2 });
+					p.addTag("reload")
+					gun.getComponent(ItemComponentTypes.Durability).damage = 0;
+					p.getComponent(EntityComponentTypes.Equippable).setEquipment(EquipmentSlot.Mainhand,gun);
+					if( isOffhand && p.getComponent(EntityComponentTypes.Equippable).getEquipment(EquipmentSlot.Offhand).typeId == gun.typeId ){
+						let gunOff = p.getComponent(EntityComponentTypes.Equippable).getEquipment(EquipmentSlot.Offhand);
+						gunOff.getComponent(ItemComponentTypes.Durability).damage = 0
+						p.getComponent(EntityComponentTypes.Equippable).getEquipmentSlot(EquipmentSlot.Offhand).setItem(gunOff);
+					}
+					world.scoreboard.getObjective("reloading").setScore(p,Number(reloadTime));
+					p.runCommand("playsound reload.ak47 @s ~~~ ");
+				}
+				else if (c > 0){
+					if( c > damage ){
+						gun.getComponent(ItemComponentTypes.Durability).damage = 0;
+						p.getComponent(EntityComponentTypes.Equippable).setEquipment(EquipmentSlot.Mainhand,gun);
+
+						if( isOffhand && p.getComponent(EntityComponentTypes.Equippable).getEquipment(EquipmentSlot.Offhand).typeId == gun.typeId ){
+							p.runCommand(`clear @s ${Ammo} 0 ${damage*2}`);
+						}
+						else{
+							p.runCommand(`clear @s ${Ammo} 0 ${damage}`);
+						}
+							
+					}
+					else{
+						gun.getComponent(ItemComponentTypes.Durability).damage = damage - c;
+						p.getComponent(EntityComponentTypes.Equippable).setEquipment(EquipmentSlot.Mainhand,gun);
+						p.runCommand(`clear @s ${Ammo} 0 9999`);
+					}
+					//print(`${isOffhand}`)
+					if( isOffhand && p.getComponent(EntityComponentTypes.Equippable).getEquipment(EquipmentSlot.Offhand).typeId == gun.typeId ){
+						let gunOff = p.getComponent(EntityComponentTypes.Equippable).getEquipment(EquipmentSlot.Offhand);
+						gunOff.getComponent(ItemComponentTypes.Durability).damage = gun.getComponent(ItemComponentTypes.Durability).damage;
+						p.getComponent(EntityComponentTypes.Equippable).getEquipmentSlot(EquipmentSlot.Offhand).setItem(gunOff);
+					}
+
+					p.addEffect("slowness", reloadTime,{ amplifier: 2 });
+					p.addTag("reload")
+					world.scoreboard.getObjective("reloading").setScore(p,Number(reloadTime));
+					p.runCommand("playsound reload.ak47 @s ~~~ ");
+				}
+			}
+
+		}
+	}
+	
 } )
 
 world.afterEvents.projectileHitEntity.subscribe( e => {

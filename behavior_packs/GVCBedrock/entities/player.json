@@ -2787,14 +2787,7 @@
               "min_wait_time": 0,
               "num_to_spawn": 1,
               "single_use": true,
-              "spawn_entity": "fire:37mmdr"
-            },
-            {
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:37mmdl"
+              "spawn_entity": "fire:37mmd"
             }
           ]
         }
@@ -3146,28 +3139,7 @@
               "min_wait_time": 0,
               "num_to_spawn": 1,
               "single_use": true,
-              "spawn_entity": "fire:bombir"
-            },
-            {
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:bombiiir"
-            },
-            {
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:bombil"
-            },
-            {
-              "max_wait_time": 0,
-              "min_wait_time": 0,
-              "num_to_spawn": 1,
-              "single_use": true,
-              "spawn_entity": "fire:bombiiil"
+              "spawn_entity": "fire:bombii"
             }
           ]
         }
@@ -3635,6 +3607,26 @@
               "num_to_spawn": 1,
               "single_use": true,
               "spawn_entity": "fire:152mms"
+            }
+          ]
+        }
+      },
+      "fire:37mmd2": {
+        "minecraft:spawn_entity": {
+          "entities": [
+            {
+              "max_wait_time": 0,
+              "min_wait_time": 0,
+              "num_to_spawn": 1,
+              "single_use": true,
+              "spawn_entity": "fire:37mmd2r"
+            },
+            {
+              "max_wait_time": 0,
+              "min_wait_time": 0,
+              "num_to_spawn": 1,
+              "single_use": true,
+              "spawn_entity": "fire:37mmd2l"
             }
           ]
         }
@@ -4853,6 +4845,13 @@
         "add": {
           "component_groups": [
             "fire:152mms"
+          ]
+        }
+      },
+      "fire:37mmd2": {
+        "add": {
+          "component_groups": [
+            "fire:37mmd2"
           ]
         }
       }

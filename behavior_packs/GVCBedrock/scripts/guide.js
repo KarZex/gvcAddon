@@ -66,6 +66,7 @@ system.afterEvents.scriptEventReceive.subscribe( e => {
 		form.button(`script.gvcv5.guide_gun.name`,`textures/ui/phone/ar`);
 		form.button(`script.gvcv5.howToVechile.name`,`textures/ui/phone/t34`);
 		form.button(`script.gvcv5.phone_howToTeam.name`,`textures/ui/phone/missing_item`);
+		form.button(`script.gvcv5.phone_item.name`,`textures/ui/phone/item`);
 		//form.button(`script.gvcv5.phone_buildings.name`,`textures/ui/phone/missing_item`);
 		//form.button(`script.gvcv5.phone_buildings.name`,`textures/ui/phone/missing_item`);
 		form.show(user).then( r => {
@@ -107,6 +108,10 @@ system.afterEvents.scriptEventReceive.subscribe( e => {
 							}
 						}
 					} )
+				}
+				// item
+				else if( r.selection == 3 ){
+					user.runCommand(`scriptevent gvcv5:guide_item no`);
 				}
 			}
 		},)
@@ -424,26 +429,33 @@ system.afterEvents.scriptEventReceive.subscribe( e => {
 			itemRawText.push({ translate: `script.gvcv5:v_spec.v_antibullet.name` });
 			itemRawText.push({ text: `${vData[`v_antibullet`]}` });
 			itemRawText.push({ text: `\n` });
-			itemRawText.push({ translate: `script.gvcv5:v_spec.v_weapons.name` });
-			itemRawText.push({ text: `\n` });
 			for( let i = 1; i < 5; i++ ){
 				itemRawText.push({ translate: `script.gvcv5:v_spec.v_weapon${i}.name` });
-				itemRawText.push({ text: `§e`});
 				itemRawText.push({ translate: `gvcv5.${vData[`Weapon${i}`]}.name` });
+				itemRawText.push({ text: `§r\n` });
 				if( vData[`Weapon${i}`] != `` ){
 					if( vData[`Weapon${i}`] == `tankg` ){
+						itemRawText.push({ translate: `script.gvcv5:v_spec.v_weapon_desc.name` });
 						itemRawText.push({ translate: `script.gvcv5:v_spec.tankg.name`});
 					}
 					else if( vData[`Weapon${i}`] == `flare` ){
+						itemRawText.push({ translate: `script.gvcv5:v_spec.v_weapon_desc.name` });
 						itemRawText.push({ translate: `script.gvcv5:v_spec.flare.name`});
 					}
 					else{
-						itemRawText.push({ text: ` §c${gunData[`${vData[`Weapon${i}`]}`][`damage`]} `});
-						itemRawText.push({ text: ` §b${vData[`Weapon${i}_cool`]} `});
-						itemRawText.push({ text: ` §a${vData[`Weapon${i}_ammo`]}§r `});
+						itemRawText.push({ translate: `script.gvcv5:v_spec.v_weapon_strench.name` });
+						itemRawText.push({ text: `${gunData[`${vData[`Weapon${i}`]}`][`damage`]}, `});
+						itemRawText.push({ translate: `script.gvcv5:v_spec.v_weapon_rate.name` });
+						itemRawText.push({ text: `${vData[`Weapon${i}_cool`]}, `});
+						itemRawText.push({ translate: `script.gvcv5:v_spec.v_weapon_ammo.name` });
+						itemRawText.push({ text: `${vData[`Weapon${i}_ammo`]},§r `});
+						itemRawText.push({ text: `\n` });
+						itemRawText.push({ translate: `script.gvcv5:v_spec.v_weapon_desc.name` });
+						itemRawText.push({ translate: `script.gvcv5:${vData[`Weapon${i}`]}_desc.name` });
+						//script.gvcv5:vmg_desc.name
 					}
 				}
-				itemRawText.push({ text: `\n` });
+				itemRawText.push({ text: `§8\n` });
 			}
 			if( vData[`stalth`] < 1 ){
 				itemRawText.push({ translate: `script.gvcv5:v_spec.stalth.name` });
@@ -555,43 +567,85 @@ system.afterEvents.scriptEventReceive.subscribe( e => {
 
 		}
 	}
-	else if( e.id == "gvcv5:phone_progress" && !e.sourceEntity.hasTag(`down`) ){
+	else if( e.id == "gvcv5:guide_item" && !e.sourceEntity.hasTag(`down`) ){
+		const message = e.message;
 		const user = e.sourceEntity;
-		const team = e.message;
-		const phone = user.getComponent("equippable").getEquipmentSlot(EquipmentSlot.Mainhand);
-		const form = new ActionFormData();
-		form.title(`script.gvcv5.phone_progress.name`);
-		form.body({ rawtext: [{ translate:`script.gvcv5.phone_progress_c.name` },{ text:` ${world.getDynamicProperty(`gvcv5:progress`)}`}]});
-		for( let i = 0; i < 6; i++ ){
-			let buttontext = [];
-			buttontext.push( { translate: `script.gvcv5.phone_progress_${i}.name` } )
-			if( world.getDynamicProperty(`gvcv5:progress`) > i ){
-				buttontext.push( { text:`\n§aCLEARED` } );
-			}
-			form.button({ rawtext:buttontext });
+		const targetItems = [
+			`zex:aidkit`,
+			`zex:aidkit2`,
+			`zex:bossflag`,
+			`gun:camera`,
+			`zex:commandradio`,
+			`zex:km`,
+			`zex:mtype`,
+			`zex:ps`,
+			`zex:rep`,
+			`zex:selfkit`,
+			`zex:sp`,
+			`zex:stars`,
+			`gun:mgg`,
+			`gun:tank`,
+			`zex:icerod`,
+			`gvcv5:fragment`,
+			`gvcv5:impact`,
+			`gvcv5:flame`,
+			`gvcv5:smoke`,
+			`gvcv5:frostcharge`
+		];
+		const targetItemsTex = [
+			`textures/items/aidkit`,// `zex:aidkit`,
+			`textures/items/aidkit2`,// `zex:aidkit2`,
+			`textures/items/bossflag`,// `zex:bossflag`,
+			`textures/items/camera`,// `gun:camera`,
+			`textures/items/commandradio`,// `zex:commandradio`,
+			`textures/items/km`,// `zex:km`,
+			`textures/items/mtype`,// `zex:mtype`,
+			`textures/items/ps`,// `zex:ps`,
+			`textures/items/rep`,// `zex:rep`,
+			`textures/items/selfkit`,// `zex:selfkit`,
+			`textures/items/sp`,// `zex:sp`,
+			`textures/items/stars`,// `zex:stars`,
+			`textures/items/mgg`,// `gun:mgg`,
+			`textures/items/tank`,// `gun:tank`,
+			`textures/items/icerod`,// `zex:icerod`,
+			`textures/items/fragment`,// `gvcv5:fragment`,
+			`textures/items/impact`,// `gvcv5:impact`,
+			`textures/items/flame`,// `gvcv5:flame`,
+			`textures/items/smoke`,// `gvcv5:smoke`,
+			`textures/items/frostcharge`// `gvcv5:frostcharge`
+		];
+
+		if( targetItems.includes(message) ){
+			const form = new ActionFormData();
+			form.title(`item.${message}`);
+			form.body(`script.gvcv5.${message}_desc.name`);
+			form.button(`script.gvcv5.back.name`);
+			form.show(user).then( result => {
+				if ( !result.canceled ){
+					user.runCommand(`scriptevent gvcv5:guide_item 0`);
+				}
+			} )
+
 		}
-		form.button(`script.gvcv5.phone_back.name`);
-		form.show(user).then( r => {
-			if (!r.canceled) {
-				if( r.selection == 6 ){
-					user.runCommand(`scriptevent gvcv5:phone_noteam ${team}`);
-				}
-				else{
-					const form2 = new ActionFormData();
-					form2.title(`script.gvcv5.phone_progress_${r.selection}.name`);
-					let bodyText = [];
-					bodyText.push( { translate: `script.gvcv5.phone_progress_${r.selection}_main.name` } )
-					bodyText.push( { text:`\n\n\n` } );
-					bodyText.push( { translate: `script.gvcv5.phone_progress_${r.selection}_sub.name` } )
-					form2.body({ rawtext:bodyText });
-					form2.button(`script.gvcv5.phone_back.name`);
-					form2.show(user).then( r2 => {
-						if (!r.canceled) {
-							user.runCommand(`scriptevent gvcv5:phone_progress ${team}`);
-						}
-					})
-				}
+		else{
+			const form = new ActionFormData();
+			form.title(`script.gvcv5.phone_item.name`);
+			for( let i = 0; i < targetItems.length; i++ ){
+				form.button(`item.${targetItems[i]}`,targetItemsTex[i]);
 			}
-		},)
+			form.button(`script.gvcv5.back.name`);
+			form.show(user).then( result => {
+				if ( !result.canceled ){
+					if( result.selection != targetItems.length ){
+						print(`${targetItems[result.selection]},${Boolean(targetItems.includes(message))}`)
+						user.runCommand(`scriptevent gvcv5:guide_item ${targetItems[result.selection]}`);
+					}
+					else{
+						user.runCommand(`scriptevent gvcv5:phone_guide`);
+					}
+				}
+			} )
+
+		}
 	}
 },)

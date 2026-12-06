@@ -12,7 +12,7 @@
       "minecraft:type_family": {
         "family": [
           "bullet",
-          "cannonbullet"
+          "tankbullet"
         ]
       },
       "minecraft:explode": {
@@ -49,17 +49,9 @@
         "uncertainty_base": 0.0,
         "uncertainty_multiplier": 0,
         "catch_fire": false,
-        "anchor": 1,
-        "offset": [
-          -0.5,
-          0,
-          0
-        ]
+        "anchor": 1
       },
-      "minecraft:physics": {},
-      "minecraft:scale": {
-        "value": 2.0
-      }
+      "minecraft:physics": {}
     },
     "events": {
       "minecraft:explode": {

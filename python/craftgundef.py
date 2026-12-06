@@ -17,6 +17,7 @@ func = open("tool/gunstart.mcfunction","r")
 a_func = func.read()
 vehicle_weapon = ""
 gun_desc = ""
+vw_descs = ""
 
 ga_json = json.load(open("tool/ga.json","r"))
 
@@ -435,32 +436,32 @@ for row in csv_reader:
         if( "P" in gun_special ):
             BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["default"]["transitions"].append({ "{}".format(gun_id): "!query.is_item_name_any('slot.weapon.offhand', 0, 'gun:{0}') && query.is_item_name_any('slot.weapon.mainhand', 0, 'gun:{0}') && query.is_using_item".format(gun_id) })
             BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["default"]["transitions"].append({ "{}ii".format(gun_id): "query.is_item_name_any('slot.weapon.offhand', 0, 'gun:{0}') && query.is_item_name_any('slot.weapon.mainhand', 0, 'gun:{0}') && query.is_using_item".format(gun_id) })
-            BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["default"]["transitions"].append({ "{}_reload".format(gun_id): "query.is_item_name_any('slot.weapon.mainhand', 0, 'gun:{}') && (variable.attack_time > 0.0)".format(gun_id) })
-            BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["{}_reload".format(gun_id)] = {
-                "on_entry": [
-                    "/execute as @s[tag=!reload,tag=!down] run scriptevent gvcv5:reload {}".format(gun_id),
-                    "/tag @s add pistolreload".format(gun_id)
-                ],
-                "transitions": [
-                    {
-                        "default": "(variable.attack_time <= 0.0)"
-                    }
-                ]
-            }
+            # BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["default"]["transitions"].append({ "{}_reload".format(gun_id): "query.is_item_name_any('slot.weapon.mainhand', 0, 'gun:{}') && (variable.attack_time > 0.0)".format(gun_id) })
+            # BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["{}_reload".format(gun_id)] = {
+            #     "on_entry": [
+            #         "/execute as @s[tag=!reload,tag=!down] run scriptevent gvcv5:reload {}".format(gun_id),
+            #         "/tag @s add pistolreload".format(gun_id)
+            #     ],
+            #     "transitions": [
+            #         {
+            #             "default": "(variable.attack_time <= 0.0)"
+            #         }
+            #     ]
+            # }
         else:
             BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["default"]["transitions"].append({ "{}".format(gun_id): "query.is_item_name_any('slot.weapon.mainhand', 0, 'gun:{0}') && query.is_using_item".format(gun_id) })
-            BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["default"]["transitions"].append({ "{}_reload".format(gun_id): "query.is_item_name_any('slot.weapon.mainhand', 0, 'gun:{0}') && (variable.attack_time > 0.0)".format(gun_id) })
+            # BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["default"]["transitions"].append({ "{}_reload".format(gun_id): "query.is_item_name_any('slot.weapon.mainhand', 0, 'gun:{0}') && (variable.attack_time > 0.0)".format(gun_id) })
     
-            BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["{}_reload".format(gun_id)] = {
-                "on_entry": [
-                    "/execute as @s[tag=!reload,tag=!down] run scriptevent gvcv5:reload {}".format(gun_id)
-                ],
-                "transitions": [
-                    {
-                        "default": "(variable.attack_time <= 0.0)"
-                    }
-                ]
-            }
+            # BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["{}_reload".format(gun_id)] = {
+            #     "on_entry": [
+            #         "/execute as @s[tag=!reload,tag=!down] run scriptevent gvcv5:reload {}".format(gun_id)
+            #     ],
+            #     "transitions": [
+            #         {
+            #             "default": "(variable.attack_time <= 0.0)"
+            #         }
+            #     ]
+            # }
         if gun_special == "R":
             BP_animation["animation_controllers"]["controller.animation.guns"]["states"]["{}".format(gun_id)] = {
                 "on_entry": [
@@ -1090,6 +1091,29 @@ for row in csv_reader2:
         gun_scale = float(row[11])
         gun_ammo = row[12]
         gun_ignore = float(row[13])
+        v_desc = row[14]
+        if( row[14] == "mg" ):
+            vw_descs += "script.gvcv5:{0}_desc.name=威力は低く、ビークルには効かないが、連射可能で、弾数も多い。敵歩兵を掃討するのに有効。\n".format(gun_id)
+        
+        elif( row[14] == "sc" ):
+            vw_descs += "script.gvcv5:{0}_desc.name=連射可能な機関砲。威力は低いが、ビークルに対しても有効。\n".format(gun_id)
+
+        elif( row[14] == "ap" ):
+            vw_descs += "script.gvcv5:{0}_desc.name=ビークルに対して有効な砲弾を発射する。威力は高いが、連射はできず、爆発範囲も狭い。\n".format(gun_id)
+
+        elif( row[14] == "he" ):
+            vw_descs += "script.gvcv5:{0}_desc.name=爆発範囲が広く、威力も高いが、ビークルに対しては効きにくい。歩兵掃討に有効。\n".format(gun_id)
+
+        elif( row[14] == "mc" ):
+            vw_descs += "script.gvcv5:{0}_desc.name=連射可能な機関砲。航空機、ヘリの撃墜に有効。\n".format(gun_id)
+
+        elif( row[14] == "rocket" ):
+            vw_descs += "script.gvcv5:{0}_desc.name=ビークルに対して有効なロケット弾を発射する。\n".format(gun_id)
+
+        elif( row[14] == "bomb" ):
+            vw_descs += "script.gvcv5:{0}_desc.name=爆弾を投下する。\n".format(gun_id)
+        else:
+            vw_descs += "script.gvcv5:{0}_desc.name={1}\n".format(gun_id,row[14])
         
         vehicle_weapon += "gvcv5.{0}.name={1}\n".format(gun_id,gun_name)
 
@@ -1552,5 +1576,8 @@ with open("resource_packs/GVCBedrock/texts/vehicle_weapon.txt","w") as f:
 
 with open("resource_packs/GVCBedrock/texts/gun_desc.txt","w") as f:
     f.write(gun_desc)
+    
+with open("resource_packs/GVCBedrock/texts/vehicle_weapon_desc.txt","w") as f:
+    f.write(vw_descs)
 
 #gun_desc
