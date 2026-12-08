@@ -78,7 +78,7 @@ export const vehicleData = {
       },
       {
         "name": "leopard2a6",
-        "rarelity": "legendary"
+        "rarelity": "epic"
       },
       {
         "name": "m41",
@@ -790,7 +790,7 @@ export const vehicleData = {
     "coolTime": 300,
     "stalth": 1,
     "v_subtype": "mbt",
-    "v_rare": "legendary"
+    "v_rare": "epic"
   },
   "m41": {
     "type": "stank",
